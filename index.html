@@ -1059,17 +1059,12 @@ export default function App() {
       try {
         if (!usingCustomUserProject && initialAuthToken) {
           await signInWithCustomToken(auth, initialAuthToken);
-        } else if (!auth.currentUser) {
+        } else if (!usingCustomUserProject && !auth.currentUser) {
           await signInAnonymously(auth);
         }
       } catch (err) {
-        console.error('Kesalahan autentikasi awal Firebase:', err);
-        try {
-          if (!auth.currentUser) {
-            await signInAnonymously(auth);
-          }
-        } catch (anonErr) {
-          console.error('Gagal masuk secara anonim:', anonErr);
+        if (err?.code !== 'auth/admin-restricted-operation') {
+          console.warn('Info autentikasi awal Firebase:', err?.message || err);
         }
       }
     };
@@ -1089,10 +1084,10 @@ export default function App() {
   }, []);
 
   // ==========================================================================
-  // FIRESTORE REAL-TIME LISTENERS (RULE 1 STRICT PATHS & RULE 2 SIMPLE QUERIES)
+  // FIRESTORE REAL-TIME LISTENERS (PUBLIC READS + OWNER PRIVATE STREAMS)
   // ==========================================================================
   useEffect(() => {
-    if (!db || !authReady || !firebaseUser) return;
+    if (!db || !authReady) return;
 
     // 1. Listen to Single-Author Owner Config
     const ownerDocRef = doc(
@@ -1129,7 +1124,7 @@ export default function App() {
       }
     );
 
-    // 2. Listen to Public Articles Collection (Seed initial essays if empty)
+    // 2. Listen to Public Articles Collection (Seed initial essays when owner logs in)
     const articlesColRef = collection(
       db,
       'artifacts',
@@ -1143,17 +1138,19 @@ export default function App() {
     const unsubArticles = onSnapshot(
       articlesColRef,
       async (snapshot) => {
-        if (snapshot.empty && !seededOnce) {
-          seededOnce = true;
-          try {
-            for (const art of INITIAL_ARTICLES) {
-              await setDoc(
-                doc(db, 'artifacts', appId, 'public', 'data', 'articles', art.id),
-                art
-              );
+        if (snapshot.empty) {
+          if (!seededOnce && isOwnerVerified) {
+            seededOnce = true;
+            try {
+              for (const art of INITIAL_ARTICLES) {
+                await setDoc(
+                  doc(db, 'artifacts', appId, 'public', 'data', 'articles', art.id),
+                  art
+                );
+              }
+            } catch (seedErr) {
+              console.error('Gagal menginisialisasi artikel awal:', seedErr);
             }
-          } catch (seedErr) {
-            console.error('Gagal menginisialisasi artikel awal:', seedErr);
           }
           setFirebaseSyncing(false);
           return;
@@ -1172,68 +1169,82 @@ export default function App() {
       }
     );
 
-    // 3. Listen to Newsletter Subscribers
-    const subsColRef = collection(
-      db,
-      'artifacts',
-      appId,
-      'public',
-      'data',
-      'subscribers'
-    );
-    const unsubSubs = onSnapshot(
-      subsColRef,
-      (snapshot) => {
-        const list = snapshot.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (b.joinedAt || '').localeCompare(a.joinedAt || ''));
-        setSubscribers(list);
-      },
-      (err) => {
-        console.error('Gagal memuat pelanggan surat berkala:', err);
-      }
-    );
+    // 3 & 4. Private Owner Streams: Subscribers & Reader Messages
+    let unsubSubs = () => {};
+    let unsubMsgs = () => {};
 
-    // 4. Listen to Reader Correspondence Messages
-    const msgsColRef = collection(
-      db,
-      'artifacts',
-      appId,
-      'public',
-      'data',
-      'messages'
-    );
-    const unsubMsgs = onSnapshot(
-      msgsColRef,
-      (snapshot) => {
-        const list = snapshot.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-        setMessages(list);
-      },
-      (err) => {
-        console.error('Gagal memuat surat pembaca:', err);
-      }
-    );
+    if (isOwnerVerified) {
+      const subsColRef = collection(
+        db,
+        'artifacts',
+        appId,
+        'public',
+        'data',
+        'subscribers'
+      );
+      unsubSubs = onSnapshot(
+        subsColRef,
+        (snapshot) => {
+          const list = snapshot.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.joinedAt || '').localeCompare(a.joinedAt || ''));
+          setSubscribers(list);
+        },
+        (err) => {
+          console.error('Gagal memuat pelanggan surat berkala:', err);
+        }
+      );
 
-    // 5. Listen to User Private Bookmarks
-    const bookmarksColRef = collection(
-      db,
-      'artifacts',
-      appId,
-      'users',
-      firebaseUser.uid,
-      'bookmarks'
-    );
-    const unsubBookmarks = onSnapshot(
-      bookmarksColRef,
-      (snapshot) => {
-        setBookmarks(snapshot.docs.map((d) => d.id));
-      },
-      (err) => {
-        console.error('Gagal memuat simpanan bacaan:', err);
-      }
-    );
+      const msgsColRef = collection(
+        db,
+        'artifacts',
+        appId,
+        'public',
+        'data',
+        'messages'
+      );
+      unsubMsgs = onSnapshot(
+        msgsColRef,
+        (snapshot) => {
+          const list = snapshot.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+          setMessages(list);
+        },
+        (err) => {
+          console.error('Gagal memuat surat pembaca:', err);
+        }
+      );
+    }
+
+    // 5. Bookmarks: Sync with Firestore when signed in, or localStorage for public guests
+    let unsubBookmarks = () => {};
+    if (firebaseUser) {
+      const bookmarksColRef = collection(
+        db,
+        'artifacts',
+        appId,
+        'users',
+        firebaseUser.uid,
+        'bookmarks'
+      );
+      unsubBookmarks = onSnapshot(
+        bookmarksColRef,
+        (snapshot) => {
+          setBookmarks(snapshot.docs.map((d) => d.id));
+        },
+        (err) => {
+          console.error('Gagal memuat simpanan bacaan:', err);
+        }
+      );
+    } else {
+      try {
+        const localSaved = JSON.parse(
+          localStorage.getItem('aksara_jiwa_bookmarks') || '[]'
+        );
+        if (Array.isArray(localSaved)) setBookmarks(localSaved);
+      } catch {}
+    }
 
     return () => {
       unsubOwner();
@@ -1242,9 +1253,9 @@ export default function App() {
       unsubMsgs();
       unsubBookmarks();
     };
-  }, [authReady, firebaseUser]);
+  }, [authReady, firebaseUser, isOwnerVerified]);
 
-  // Keyboard shortcut Cmd/Ctrl + K for Global Search
+  // Keyboard Shortcuts (Cmd/Ctrl + K for Search, Escape to close)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -1254,6 +1265,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setSearchModalOpen(false);
         setFeedModalType(null);
+        setMobileMenuOpen(false);
         if (distractionFree) setDistractionFree(false);
       }
     };
@@ -1290,7 +1302,7 @@ export default function App() {
       setArticles((prev) =>
         prev.map((a) => (a.id === options.articleId ? { ...a, views: nextViews } : a))
       );
-      if (db && firebaseUser && targetArt) {
+      if (db && targetArt) {
         updateDoc(
           doc(db, 'artifacts', appId, 'public', 'data', 'articles', options.articleId),
           { views: nextViews }
@@ -1306,7 +1318,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Toggle Bookmark (Synced to Firestore User Private Collection)
+  // Toggle Bookmark (Synced to Firestore when signed in, or localStorage for public guests)
   const toggleBookmark = async (articleId, e) => {
     if (e) e.stopPropagation();
     const exists = bookmarks.includes(articleId);
@@ -1336,9 +1348,13 @@ export default function App() {
         triggerToast('Gagal menyimpan bacaan.', 'error');
       }
     } else {
-      setBookmarks((prev) =>
-        exists ? prev.filter((id) => id !== articleId) : [...prev, articleId]
-      );
+      const updated = exists
+        ? bookmarks.filter((id) => id !== articleId)
+        : [...bookmarks, articleId];
+      setBookmarks(updated);
+      try {
+        localStorage.setItem('aksara_jiwa_bookmarks', JSON.stringify(updated));
+      } catch {}
       triggerToast(
         exists ? 'Dihapus dari daftar simpanan' : 'Disimpan ke daftar bacaan pribadi'
       );
@@ -1679,7 +1695,7 @@ export default function App() {
           email: cleanEmail,
           joinedAt: new Date().toISOString().split('T')[0]
         };
-        if (db && firebaseUser) {
+        if (db) {
           try {
             await setDoc(
               doc(db, 'artifacts', appId, 'public', 'data', 'subscribers', subId),
@@ -2811,7 +2827,7 @@ export default function App() {
         message: senderMessage.trim(),
         createdAt: new Date().toISOString().split('T')[0]
       };
-      if (db && firebaseUser) {
+      if (db) {
         try {
           await setDoc(
             doc(db, 'artifacts', appId, 'public', 'data', 'messages', msgId),
@@ -3467,7 +3483,6 @@ export default function App() {
 
           if (!matchesUid && !matchesEmail) {
             await signOut(auth);
-            await signInAnonymously(auth);
             setAdminLoginError(
               'Akses ditolak: Akun ini tidak terdaftar sebagai penulis tunggal Aksara Jiwa.'
             );
@@ -3661,7 +3676,6 @@ export default function App() {
               onClick={async () => {
                 if (auth) {
                   await signOut(auth);
-                  await signInAnonymously(auth);
                 }
                 triggerToast('Sesi penulis dikunci kembali.');
               }}
@@ -4547,9 +4561,8 @@ service cloud.firestore {
       match /articles/{articleId} {
         allow read: if true;
         allow create, delete: if isSingleAuthor();
-        // Penulis tunggal bebas mengubah semua field; pembaca hanya boleh menaikkan views +1
+        // Penulis tunggal bebas mengubah semua field; pembaca publik boleh menaikkan views +1
         allow update: if isSingleAuthor() || (
-          request.auth != null &&
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']) &&
           request.resource.data.views == resource.data.get('views', 0) + 1
         );
@@ -4557,16 +4570,14 @@ service cloud.firestore {
 
       // 3. Langganan Surat Berkala: pembaca boleh mendaftar, hanya pemilik membaca daftar
       match /subscribers/{subscriberId} {
-        allow create: if request.auth != null
-          && request.resource.data.email is string
+        allow create: if request.resource.data.email is string
           && request.resource.data.email.size() <= 160;
         allow read, update, delete: if isSingleAuthor();
       }
 
       // 4. Kotak Surat Korespondensi: pembaca boleh mengirim surat, hanya pemilik membaca
       match /messages/{messageId} {
-        allow create: if request.auth != null
-          && request.resource.data.name is string
+        allow create: if request.resource.data.name is string
           && request.resource.data.email is string
           && request.resource.data.message is string
           && request.resource.data.message.size() <= 5000;
@@ -4574,7 +4585,7 @@ service cloud.firestore {
       }
     }
 
-    // 5. Simpanan Bacaan (Bookmarks) Pribadi per Pembaca
+    // 5. Simpanan Bacaan (Bookmarks) Pribadi per Pengguna Terautentikasi
     match /artifacts/{appId}/users/{userId}/bookmarks/{articleId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
