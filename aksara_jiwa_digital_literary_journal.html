@@ -1,0 +1,3956 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKSARA JIWA — Digital Literary Journal</title>
+  <meta
+    name="description"
+    content="Tentang hal-hal yang tak selalu mampu diucapkan. Jurnal sastra digital dan arsip tulisan personal untuk sastra, filsafat, refleksi kehidupan, esai, prosa, puisi, dan catatan perjalanan batin."
+  />
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AKSARA JIWA" />
+  <meta property="og:title" content="AKSARA JIWA — Tentang hal-hal yang tak selalu mampu diucapkan." />
+  <meta
+    property="og:description"
+    content="Ruang digital untuk menyimpan pemikiran, perasaan, esai, prosa, puisi, dan refleksi kehidupan."
+  />
+  <meta property="og:image" content="https://placehold.co/1200x630/F9F7F2/1C1B19?text=AKSARA+JIWA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AKSARA JIWA — Digital Literary Journal" />
+  <meta
+    name="twitter:description"
+    content="Tentang hal-hal yang tak selalu mampu diucapkan."
+  />
+  <meta name="theme-color" content="#F9F7F2" />
+
+  <!-- Minimalist Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F9F7F2'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23E5E0D6' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%231C1B19'%3EA%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Editorial Typography: Cormorant Garamond, Newsreader, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F9F7F2',
+            surface: '#FFFFFF',
+            subtle: '#F2EFE9',
+            linen: '#ECE7DD',
+            hairline: '#E4DFD5',
+            ink: '#1C1B19',
+            charcoal: '#2E2C28',
+            muted: '#66625B',
+            faint: '#938D83',
+            beige: '#C7BEA9',
+            umber: '#7D7262',
+            sage: '#42614F',
+            crimson: '#8B3E38',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2EFE9;
+      --ink-primary: #1C1B19;
+      --ink-secondary: #66625B;
+      --ink-tertiary: #938D83;
+      --border-hairline: #E4DFD5;
+      --accent-beige: #C7BEA9;
+      --accent-umber: #7D7262;
+    }
+
+    html, body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #E4DDD0;
+      color: #1C1B19;
+    }
+
+    /* Subtle editorial scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BFB6A4;
+    }
+
+    /* Reading progress bar */
+    #reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #reading-progress-track.active {
+      opacity: 1;
+    }
+    #reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #7D7262;
+      transition: width 0.08s linear;
+    }
+
+    /* View fade-in animation */
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-enter {
+      animation: editorialFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Loading skeleton shimmer */
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #EFEBE3 25%, #F6F3ED 50%, #EFEBE3 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.6s ease-in-out infinite;
+    }
+
+    /* Editorial underline link hover */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Long-form Literary Typography */
+    .prose-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.92;
+      color: #24221F;
+      letter-spacing: 0.002em;
+      word-break: break-word;
+    }
+    @media (min-width: 768px) {
+      .prose-editorial {
+        font-size: 1.24rem;
+        line-height: 1.96;
+      }
+    }
+    .prose-editorial p {
+      margin-bottom: 1.55em;
+    }
+    .prose-editorial p:last-child {
+      margin-bottom: 0;
+    }
+    .prose-editorial h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 500;
+      color: #1C1B19;
+      margin-top: 2.2em;
+      margin-bottom: 0.7em;
+      letter-spacing: -0.01em;
+    }
+    .prose-editorial h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.32;
+      font-weight: 500;
+      color: #1C1B19;
+      margin-top: 1.9em;
+      margin-bottom: 0.6em;
+    }
+    .prose-editorial blockquote {
+      border-left: 2px solid #C7BEA9;
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: #4D4942;
+      font-size: 1.15em;
+      line-height: 1.8;
+    }
+    .prose-editorial ul {
+      list-style-type: disc;
+      padding-left: 1.65rem;
+      margin: 1.4em 0 1.6em;
+    }
+    .prose-editorial ol {
+      list-style-type: decimal;
+      padding-left: 1.65rem;
+      margin: 1.4em 0 1.6em;
+    }
+    .prose-editorial li {
+      margin-bottom: 0.55em;
+      padding-left: 0.25rem;
+    }
+    .prose-editorial a {
+      color: #5C5244;
+      text-decoration: underline;
+      text-decoration-color: #C7BEA9;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 0.2s ease, color 0.2s ease;
+    }
+    .prose-editorial a:hover {
+      color: #1C1B19;
+      text-decoration-color: #1C1B19;
+    }
+    .prose-editorial hr {
+      border: 0;
+      height: 1px;
+      background-color: transparent;
+      text-align: center;
+      margin: 2.8rem auto;
+      position: relative;
+    }
+    .prose-editorial hr::after {
+      content: '·  ·  ·';
+      color: #A69E91;
+      letter-spacing: 0.4em;
+      font-size: 1rem;
+      position: relative;
+      top: -0.75rem;
+    }
+    .prose-editorial strong, .prose-editorial b {
+      font-weight: 600;
+      color: #171614;
+    }
+
+    /* Rich Text Editor area */
+    #rich-editor {
+      min-height: 360px;
+      outline: none;
+    }
+    #rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #A6A096;
+      font-style: italic;
+      pointer-events: none;
+      display: block;
+    }
+    .editor-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 0.5rem;
+      border-radius: 0.5rem;
+      color: #4D4942;
+      font-size: 0.8125rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .editor-btn:hover {
+      background-color: #ECE7DD;
+      color: #1C1B19;
+    }
+    .editor-btn.is-active {
+      background-color: #1C1B19;
+      color: #F9F7F2;
+    }
+
+    /* Custom Apple-inspired Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #DDD7CB;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-switch[data-checked="true"] {
+      background-color: #1C1B19;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-switch[data-checked="true"]::after {
+      transform: translateX(20px);
+    }
+
+    /* Toast slide animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-item {
+      animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Subtle line clamp utilities */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink min-h-screen flex flex-col selection:bg-linen selection:text-ink">
+
+  <!-- Reading Progress Indicator (Visible on Reading View) -->
+  <div id="reading-progress-track" aria-hidden="true">
+    <div id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Primary Header / Navigation -->
+  <header
+    id="app-header"
+    class="sticky top-0 z-40 w-full border-b border-hairline/80 bg-ivory/90 backdrop-blur-md transition-colors"
+  >
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Typographic Brand Logo -->
+      <a
+        href="#/"
+        class="group inline-flex flex-col leading-none focus:outline-none focus-visible:ring-1 focus-visible:ring-umber rounded-sm py-1"
+        aria-label="AKSARA JIWA — Beranda"
+      >
+        <span class="font-display text-xl sm:text-2xl tracking-[0.22em] font-medium text-ink">
+          AKSARA JIWA
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-[0.06em] uppercase text-muted" aria-label="Navigasi Utama">
+        <a href="#/" data-nav="home" class="nav-link hover:text-ink transition-colors py-1">Beranda</a>
+        <a href="#/arsip" data-nav="archive" class="nav-link hover:text-ink transition-colors py-1">Arsip Tulisan</a>
+        <a href="#/tentang" data-nav="about" class="nav-link hover:text-ink transition-colors py-1">Tentang</a>
+        <button
+          type="button"
+          id="btn-open-search"
+          class="inline-flex items-center gap-2 text-muted hover:text-ink transition-colors py-1.5 px-2.5 -mr-2 rounded-full hover:bg-subtle focus:outline-none focus-visible:ring-1 focus-visible:ring-umber"
+          aria-label="Buka Pencarian"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>Pencarian</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-1">
+        <button
+          type="button"
+          id="btn-open-search-mobile"
+          class="p-3 rounded-full text-muted hover:text-ink hover:bg-subtle transition-colors"
+          aria-label="Pencarian"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="btn-mobile-menu"
+          class="p-3 -mr-2 rounded-full text-ink hover:bg-subtle transition-colors"
+          aria-label="Menu Navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h12"></path>
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden border-t border-hairline bg-ivory/95 backdrop-blur-md"
+    >
+      <nav class="px-5 py-5 flex flex-col gap-1 text-sm tracking-[0.04em]" aria-label="Navigasi Mobile">
+        <a href="#/" data-nav="home" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Beranda</a>
+        <a href="#/arsip" data-nav="archive" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Arsip Tulisan</a>
+        <a href="#/tentang" data-nav="about" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Tentang</a>
+        <div class="my-2 border-t border-hairline"></div>
+        <a href="#/admin" class="mobile-nav-link px-3 py-3 rounded-lg text-muted hover:text-ink hover:bg-subtle transition-colors flex items-center justify-between">
+          <span>Ruang Redaksi</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main View Mount Container -->
+  <main id="main-content" class="flex-1 w-full" tabindex="-1">
+    <!-- Dynamic editorial views render here -->
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer id="app-footer" class="border-t border-hairline bg-ivory mt-20">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
+        <div class="max-w-md space-y-3">
+          <a href="#/" class="font-display text-2xl tracking-[0.22em] text-ink inline-block">
+            AKSARA JIWA
+          </a>
+          <p class="font-serif italic text-muted text-base leading-relaxed">
+            “Tentang hal-hal yang tak selalu mampu diucapkan.”
+          </p>
+          <p class="text-xs text-faint pt-1 tracking-wide">
+            Digital Literary Journal &amp; Personal Writing Archive
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-xs uppercase tracking-[0.08em] text-muted">
+          <a href="#/" class="hover:text-ink transition-colors py-1">Beranda</a>
+          <a href="#/arsip" class="hover:text-ink transition-colors py-1">Arsip Tulisan</a>
+          <a href="#/tentang" class="hover:text-ink transition-colors py-1">Tentang</a>
+          <a href="#/admin" class="hover:text-ink transition-colors py-1 text-faint">Ruang Redaksi</a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-hairline/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-faint">
+        <p>&copy; <span id="footer-year"></span> Aksara Jiwa. Seluruh tulisan dilindungi hak cipta penulis.</p>
+        <p id="footer-connection-status" class="tracking-wide"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Editorial Search Overlay Modal -->
+  <div
+    id="search-overlay"
+    class="hidden fixed inset-0 z-50 bg-ink/35 backdrop-blur-[3px] flex items-start justify-center pt-16 sm:pt-24 px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="search-overlay-label"
+  >
+    <div class="w-full max-w-2xl bg-surface border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-hairline">
+        <svg class="w-5 h-5 text-faint flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <label id="search-overlay-label" for="global-search-input" class="sr-only">Cari tulisan berdasarkan judul atau isi</label>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Cari judul, kutipan, atau isi tulisan..."
+          autocomplete="off"
+          class="w-full bg-transparent text-ink placeholder:text-faint text-base focus:outline-none"
+        />
+        <button
+          type="button"
+          id="btn-close-search"
+          class="p-2 rounded-full text-faint hover:text-ink hover:bg-subtle transition-colors"
+          aria-label="Tutup pencarian"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-3 sm:p-4">
+        <p class="text-sm text-faint text-center py-10 font-serif italic">
+          Ketik kata kunci untuk menelusuri arsip aksara.
+        </p>
+      </div>
+      <div class="px-5 py-3 border-t border-hairline bg-ivory/70 flex items-center justify-between text-xs text-faint">
+        <span>Tekan Enter untuk melihat semua hasil di arsip</span>
+        <span>ESC untuk menutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+  <div
+    id="confirm-modal"
+    class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+  >
+    <div class="w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
+      <div class="space-y-2">
+        <h3 id="confirm-modal-title" class="font-display text-2xl text-ink font-medium">Konfirmasi Tindakan</h3>
+        <p id="confirm-modal-message" class="text-sm text-muted leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          type="button"
+          id="confirm-modal-cancel"
+          class="px-5 py-2.5 rounded-full border border-hairline text-sm text-muted hover:text-ink hover:bg-subtle transition-colors"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirm-modal-ok"
+          class="px-5 py-2.5 rounded-full text-sm font-medium transition-colors"
+        >
+          Konfirmasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Insert Link Modal (Replaces native prompt()) -->
+  <div
+    id="link-modal"
+    class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="link-modal-title"
+  >
+    <form id="link-modal-form" class="w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
+      <div class="space-y-1.5">
+        <h3 id="link-modal-title" class="font-display text-2xl text-ink font-medium">Sisipkan Tautan</h3>
+        <p class="text-xs text-muted">Masukkan alamat URL yang valid (diawali https:// atau http://).</p>
+      </div>
+      <div class="space-y-2">
+        <label for="link-modal-url" class="block text-xs uppercase tracking-[0.06em] text-muted">Alamat URL</label>
+        <input
+          id="link-modal-url"
+          type="url"
+          placeholder="https://contoh.com"
+          required
+          class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber focus:bg-surface transition-colors"
+        />
+        <p id="link-modal-error" class="hidden text-xs text-crimson"></p>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <button
+          type="button"
+          id="link-modal-cancel"
+          class="px-5 py-2.5 rounded-full border border-hairline text-sm text-muted hover:text-ink hover:bg-subtle transition-colors"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          class="px-5 py-2.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-charcoal transition-colors"
+        >
+          Terapkan
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Notification Stack (Replaces native alert()) -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-auto sm:max-w-sm z-50 flex flex-col gap-2.5 pointer-events-none"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <!-- Main Application Script (ES Module + Firebase Modular SDK v11 via CDN) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      where,
+      serverTimestamp,
+      Timestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytes,
+      getDownloadURL,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
+
+    /* =====================================================================
+     * 1. KONFIGURASI FIREBASE & IDENTITAS ADMIN
+     *    Isi nilai di bawah ini dengan kredensial project Firebase Anda.
+     *    JANGAN PERNAH menuliskan kata sandi admin di dalam file ini.
+     * ===================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGKFryQw216RImUl5Zs_u8DascIzfsla0",
+      authDomain: "aksarajiwaku-454a7.firebaseapp.com",
+      projectId: "aksarajiwaku-454a7",
+      storageBucket: "aksarajiwaku-454a7.firebasestorage.app",
+      messagingSenderId: "782053988694",
+      appId: "1:782053988694:web:c87f315037416627ad5ef7"
+    };
+
+    // Isi dengan UID akun admin dari Firebase Console -> Authentication -> Users
+    const ADMIN_UID = "JnEJ2pe8z0di9cpcCyxDexAN3pY2";
+
+    // Identitas & kategori resmi AKSARA JIWA
+    const SITE_NAME = 'AKSARA JIWA';
+    const SITE_TAGLINE = 'Tentang hal-hal yang tak selalu mampu diucapkan.';
+    const CATEGORIES = ['Sastra', 'Puisi', 'Prosa', 'Filsafat', 'Refleksi', 'Esai', 'Catatan'];
+    const CATEGORY_DESCRIPTIONS = {
+      Sastra: 'Karya rekaan, bahasa estetis, dan renungan puitik.',
+      Puisi: 'Baris, jeda, dan bunyi yang menampung rasa.',
+      Prosa: 'Narasi liris tentang manusia dan keseharian.',
+      Filsafat: 'Pertanyaan mendasar mengenai makna dan keberadaan.',
+      Refleksi: 'Hening yang ditulis setelah melewati waktu.',
+      Esai: 'Gagasan terstruktur dan pembacaan personal atas hidup.',
+      Catatan: 'Fragmen singkat, pengamatan, dan ingatan kecil.',
+    };
+    const ARCHIVE_PAGE_SIZE = 6;
+    const WRITINGS_COLLECTION = 'writings';
+    const PROFILE_DOC_PATH = ['settings', 'profile'];
+
+    /* =====================================================================
+     * 2. STATE APLIKASI (In-Memory, Tanpa localStorage)
+     * ===================================================================== */
+    let app = null;
+    let auth = null;
+    let db = null;
+    let storage = null;
+
+    const state = {
+      firebaseConfigured: false,
+      firebaseInitError: null,
+      authResolved: false,
+      user: null,
+      isAdmin: false,
+
+      publishedWritings: [],
+      publishedLoaded: false,
+      writingsLoading: false,
+      writingsError: null,
+
+      adminWritings: [],
+      adminLoaded: false,
+      adminLoading: false,
+      adminError: null,
+
+      authorProfile: null,
+      profileLoaded: false,
+
+      archive: {
+        category: 'Semua',
+        query: '',
+        sort: 'terbaru',
+        visibleCount: ARCHIVE_PAGE_SIZE,
+      },
+
+      admin: {
+        view: 'list', // 'list' | 'editor' | 'profile'
+        filter: 'all', // 'all' | 'published' | 'draft' | 'featured'
+        search: '',
+        editingId: null,
+        slugManuallyEdited: false,
+        previewMode: false,
+        saving: false,
+        uploadingCover: false,
+        editorDraft: null,
+      },
+
+      currentRoute: { name: 'home', param: null, query: {} },
+    };
+
+    let readingScrollHandler = null;
+    let editorSelectionRange = null;
+
+    /* =====================================================================
+     * 3. UTILITAS KEAMANAN, SANITASI & FORMAT
+     * ===================================================================== */
+
+    /** Escape karakter khusus HTML untuk mencegah XSS pada teks dinamis. */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /** Validasi URL hanya mengizinkan protokol aman http:, https:, atau mailto:. */
+    function sanitizeUrl(url, allowMailto = true) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      try {
+        const parsed = new URL(trimmed, window.location.origin);
+        const allowed = allowMailto ? ['http:', 'https:', 'mailto:'] : ['http:', 'https:'];
+        if (!allowed.includes(parsed.protocol)) return '';
+        return parsed.href;
+      } catch {
+        return '';
+      }
+    }
+
+    /**
+     * Sanitasi HTML berbasis allowlist dengan DOMParser.
+     * Menjaga tag format sastra & membuang semua script, event handler, style, iframe, dll.
+     */
+    function sanitizeHtml(dirty) {
+      if (!dirty || typeof dirty !== 'string') return '';
+      const ALLOWED_TAGS = new Set([
+        'P', 'BR', 'HR', 'H2', 'H3', 'H4',
+        'STRONG', 'B', 'EM', 'I', 'U', 'S', 'DEL',
+        'BLOCKQUOTE', 'UL', 'OL', 'LI', 'A', 'SPAN', 'DIV',
+      ]);
+
+      const parser = new DOMParser();
+      const parsedDoc = parser.parseFromString(`<div>${dirty}</div>`, 'text/html');
+      const root = parsedDoc.body.firstElementChild;
+      if (!root) return '';
+
+      const cleanNode = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return parsedDoc.createTextNode(node.textContent || '');
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          return null;
+        }
+
+        let tag = node.tagName.toUpperCase();
+        // Normalisasi heading besar menjadi H2 agar hierarki tipografi tetap elegan
+        if (tag === 'H1') tag = 'H2';
+
+        if (!ALLOWED_TAGS.has(tag)) {
+          // Buang elemen terlarang total beserta isinya jika berbahaya
+          if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'TEXTAREA', 'BUTTON'].includes(tag)) {
+            return null;
+          }
+          // Unwrap elemen non-berbahaya namun tidak ada di allowlist
+          const fragment = parsedDoc.createDocumentFragment();
+          Array.from(node.childNodes).forEach((child) => {
+            const cleaned = cleanNode(child);
+            if (cleaned) fragment.appendChild(cleaned);
+          });
+          return fragment;
+        }
+
+        // Konversi DIV blok menjadi P untuk konsistensi paragraf sastra jika tidak berisi blok lain
+        const hasBlockChild = Array.from(node.children || []).some((ch) =>
+          ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'BLOCKQUOTE', 'HR'].includes(ch.tagName.toUpperCase())
+        );
+        const outputTag = tag === 'DIV' ? (hasBlockChild ? 'DIV' : 'P') : tag;
+        const cleanEl = parsedDoc.createElement(outputTag.toLowerCase());
+
+        if (outputTag === 'A') {
+          const safeHref = sanitizeUrl(node.getAttribute('href'), true);
+          if (safeHref) {
+            cleanEl.setAttribute('href', safeHref);
+            if (/^https?:/i.test(safeHref)) {
+              cleanEl.setAttribute('target', '_blank');
+              cleanEl.setAttribute('rel', 'noopener noreferrer');
+            }
+          }
+        }
+
+        Array.from(node.childNodes).forEach((child) => {
+          const cleaned = cleanNode(child);
+          if (cleaned) cleanEl.appendChild(cleaned);
+        });
+
+        // Buang anchor kosong tanpa href jika tidak ada teks
+        if (outputTag === 'A' && !cleanEl.getAttribute('href')) {
+          const fragment = parsedDoc.createDocumentFragment();
+          while (cleanEl.firstChild) fragment.appendChild(cleanEl.firstChild);
+          return fragment;
+        }
+
+        return cleanEl;
+      };
+
+      const wrapper = parsedDoc.createElement('div');
+      Array.from(root.childNodes).forEach((child) => {
+        const cleaned = cleanNode(child);
+        if (cleaned) wrapper.appendChild(cleaned);
+      });
+
+      return wrapper.innerHTML.trim();
+    }
+
+    /** Hapus semua tag HTML untuk mendapatkan teks polos (pencarian, excerpt, reading time). */
+    function stripHtml(html) {
+      if (!html) return '';
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(String(html), 'text/html');
+      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    /** Konversi judul menjadi slug URL ramah GitHub Pages. */
+    function slugify(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 96) || 'aksara';
+    }
+
+    /** Pastikan slug unik di antara seluruh dokumen tulisan. */
+    function ensureUniqueSlug(rawSlug, existingList, excludeId = null) {
+      const base = slugify(rawSlug);
+      const taken = new Set(
+        existingList
+          .filter((item) => item.id !== excludeId)
+          .map((item) => item.slug)
+      );
+      if (!taken.has(base)) return base;
+      let counter = 2;
+      while (taken.has(`${base}-${counter}`)) counter += 1;
+      return `${base}-${counter}`;
+    }
+
+    /** Estimasi waktu membaca berdasarkan ~200 kata per menit. */
+    function computeReadingTime(html) {
+      const text = stripHtml(html);
+      if (!text) return 1;
+      const words = text.split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.ceil(words / 200));
+    }
+
+    function countWords(html) {
+      const text = stripHtml(html);
+      if (!text) return 0;
+      return text.split(/\s+/).filter(Boolean).length;
+    }
+
+    /** Normalisasi berbagai bentuk Timestamp Firestore / Date / string ke milidetik. */
+    function tsToMillis(val) {
+      if (!val) return 0;
+      if (typeof val.toMillis === 'function') return val.toMillis();
+      if (typeof val.seconds === 'number') return val.seconds * 1000;
+      const parsed = new Date(val).getTime();
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    /** Format tanggal elegan Bahasa Indonesia (mis. 23 Desember 2026). */
+    function formatDateId(val) {
+      const ms = tsToMillis(val);
+      if (!ms) return '—';
+      try {
+        return new Intl.DateTimeFormat('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }).format(new Date(ms));
+      } catch {
+        return '—';
+      }
+    }
+
+    /** Konversi Timestamp / Date ke string YYYY-MM-DD untuk input date. */
+    function toDateInputValue(val) {
+      const ms = tsToMillis(val) || Date.now();
+      const d = new Date(ms);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    /** Buat ringkasan singkat dari subtitle atau paragraf pembuka. */
+    function getExcerpt(writing, maxLen = 150) {
+      const source = (writing.subtitle && writing.subtitle.trim()) || stripHtml(writing.content);
+      if (!source) return '';
+      if (source.length <= maxLen) return source;
+      const truncated = source.slice(0, maxLen);
+      const lastSpace = truncated.lastIndexOf(' ');
+      return `${truncated.slice(0, lastSpace > 60 ? lastSpace : maxLen).trim()}…`;
+    }
+
+    /** Salin teks ke clipboard kompatibel iframe & browser modern (execCommand). */
+    function copyToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    /** Penanganan fallback gambar sampul jika URL gagal dimuat. */
+    window.handleCoverImageError = (imgEl) => {
+      imgEl.onerror = null;
+      const container = imgEl.closest('[data-cover-wrapper]');
+      if (container) {
+        container.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center bg-subtle text-faint text-xs tracking-wider uppercase select-none">
+            Sampul tidak dapat dimuat
+          </div>
+        `;
+      } else {
+        imgEl.style.display = 'none';
+      }
+    };
+
+    /** Perbarui SEO & Open Graph meta tags secara dinamis di sisi klien. */
+    function updateMetaTags({ title, description, image, url }) {
+      const finalTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Digital Literary Journal`;
+      const finalDesc = description || `${SITE_TAGLINE} Jurnal sastra digital dan arsip tulisan personal.`;
+      const finalImg = image || 'https://placehold.co/1200x630/F9F7F2/1C1B19?text=AKSARA+JIWA';
+      const finalUrl = url || window.location.href;
+
+      document.title = finalTitle;
+
+      const setMeta = (selector, attr, val) => {
+        let el = document.querySelector(selector);
+        if (!el) return;
+        el.setAttribute(attr, val);
+      };
+      setMeta('meta[name="description"]', 'content', finalDesc);
+      setMeta('meta[property="og:title"]', 'content', finalTitle);
+      setMeta('meta[property="og:description"]', 'content', finalDesc);
+      setMeta('meta[property="og:image"]', 'content', finalImg);
+      setMeta('meta[property="og:url"]', 'content', finalUrl);
+      setMeta('meta[name="twitter:title"]', 'content', finalTitle);
+      setMeta('meta[name="twitter:description"]', 'content', finalDesc);
+    }
+
+    /* =====================================================================
+     * 4. UI FEEDBACK: TOAST, MODAL KONFIRMASI, MODAL LINK
+     * ===================================================================== */
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const tone =
+        type === 'success'
+          ? 'bg-ink text-ivory border-ink'
+          : type === 'error'
+          ? 'bg-surface text-crimson border-crimson/35'
+          : 'bg-surface text-ink border-hairline';
+
+      el.className = `toast-item pointer-events-auto border ${tone} rounded-xl px-4 py-3 shadow-lg flex items-center gap-3 text-sm`;
+      const icon =
+        type === 'success'
+          ? `<svg class="w-4 h-4 flex-shrink-0 text-beige" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`
+          : type === 'error'
+          ? `<svg class="w-4 h-4 flex-shrink-0 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>`
+          : `<svg class="w-4 h-4 flex-shrink-0 text-umber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>`;
+
+      el.innerHTML = `${icon}<span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    function openConfirmModal({ title, message, confirmLabel = 'Konfirmasi', dangerous = false }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        const titleEl = document.getElementById('confirm-modal-title');
+        const msgEl = document.getElementById('confirm-modal-message');
+        const okBtn = document.getElementById('confirm-modal-ok');
+        const cancelBtn = document.getElementById('confirm-modal-cancel');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        okBtn.textContent = confirmLabel;
+        okBtn.className = dangerous
+          ? 'px-5 py-2.5 rounded-full bg-crimson text-ivory text-sm font-medium hover:opacity-90 transition-opacity'
+          : 'px-5 py-2.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-charcoal transition-colors';
+
+        modal.classList.remove('hidden');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          modal.removeEventListener('click', onBackdrop);
+          document.removeEventListener('keydown', onEsc);
+          resolve(result);
+        };
+        const onOk = () => cleanup(true);
+        const onCancel = () => cleanup(false);
+        const onBackdrop = (e) => {
+          if (e.target === modal) cleanup(false);
+        };
+        const onEsc = (e) => {
+          if (e.key === 'Escape') cleanup(false);
+        };
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        modal.addEventListener('click', onBackdrop);
+        document.addEventListener('keydown', onEsc);
+        okBtn.focus();
+      });
+    }
+
+    function openLinkModal() {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('link-modal');
+        const form = document.getElementById('link-modal-form');
+        const input = document.getElementById('link-modal-url');
+        const errorEl = document.getElementById('link-modal-error');
+        const cancelBtn = document.getElementById('link-modal-cancel');
+
+        input.value = 'https://';
+        errorEl.classList.add('hidden');
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          input.focus();
+          input.select();
+        }, 30);
+
+        const cleanup = (val) => {
+          modal.classList.add('hidden');
+          form.removeEventListener('submit', onSubmit);
+          cancelBtn.removeEventListener('click', onCancel);
+          modal.removeEventListener('click', onBackdrop);
+          document.removeEventListener('keydown', onEsc);
+          resolve(val);
+        };
+        const onSubmit = (e) => {
+          e.preventDefault();
+          const safe = sanitizeUrl(input.value, true);
+          if (!safe) {
+            errorEl.textContent = 'URL tidak valid. Gunakan awalan https://, http://, atau mailto:.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+          cleanup(safe);
+        };
+        const onCancel = () => cleanup(null);
+        const onBackdrop = (e) => {
+          if (e.target === modal) cleanup(null);
+        };
+        const onEsc = (e) => {
+          if (e.key === 'Escape') cleanup(null);
+        };
+
+        form.addEventListener('submit', onSubmit);
+        cancelBtn.addEventListener('click', onCancel);
+        modal.addEventListener('click', onBackdrop);
+        document.addEventListener('keydown', onEsc);
+      });
+    }
+
+    /* =====================================================================
+     * 5. INTEGRASI FIREBASE (Auth, Firestore, Storage Opsional)
+     * ===================================================================== */
+
+    function isConfigFilled() {
+      if (!firebaseConfig || typeof firebaseConfig !== 'object') return false;
+      const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'];
+      return requiredKeys.every((key) => {
+        const v = firebaseConfig[key];
+        return typeof v === 'string' && v.trim() !== '' && !v.startsWith('ISI_');
+      });
+    }
+
+    function isAdminUidConfigured() {
+      return typeof ADMIN_UID === 'string' && ADMIN_UID.trim() !== '' && !ADMIN_UID.startsWith('ISI_');
+    }
+
+    function updateConnectionFooterLabel() {
+      const el = document.getElementById('footer-connection-status');
+      if (!el) return;
+      if (!state.firebaseConfigured) {
+        el.textContent = 'Menunggu konfigurasi Firebase';
+      } else if (state.firebaseInitError) {
+        el.textContent = 'Koneksi arsip terkendala';
+      } else if (state.writingsError) {
+        el.textContent = 'Gagal terhubung ke arsip';
+      } else {
+        el.textContent = '';
+      }
+    }
+
+    function mapFirebaseError(err) {
+      const code = err?.code || '';
+      if (code === 'permission-denied') {
+        return 'Akses ditolak oleh Firestore Security Rules. Pastikan aturan keamanan dan UID Admin telah dipasang dengan benar.';
+      }
+      if (code === 'unavailable' || code === 'network-request-failed') {
+        return 'Tidak dapat terhubung ke server Firebase. Periksa koneksi internet Anda lalu coba kembali.';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Email atau kata sandi tidak sesuai.';
+      }
+      if (code === 'auth/invalid-email') {
+        return 'Format alamat email tidak valid.';
+      }
+      if (code === 'auth/too-many-requests') {
+        return 'Terlalu banyak percobaan masuk. Tunggu beberapa saat sebelum mencoba kembali.';
+      }
+      if (code === 'auth/network-request-failed') {
+        return 'Gagal menghubungi layanan autentikasi. Periksa koneksi internet Anda.';
+      }
+      if (code === 'storage/unauthorized') {
+        return 'Izin unggah Firebase Storage ditolak. Periksa aturan keamanan Storage atau gunakan URL gambar sampul.';
+      }
+      if (code === 'storage/bucket-not-found' || code === 'storage/no-default-bucket') {
+        return 'Firebase Storage belum diaktifkan pada project ini. Anda tetap dapat menggunakan URL gambar sampul.';
+      }
+      return err?.message || 'Terjadi kendala tak terduga saat menghubungi Firebase.';
+    }
+
+    function initFirebase() {
+      if (!isConfigFilled()) {
+        state.firebaseConfigured = false;
+        state.authResolved = true;
+        updateConnectionFooterLabel();
+        return;
+      }
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (firebaseConfig.storageBucket && !firebaseConfig.storageBucket.startsWith('ISI_')) {
+          try {
+            storage = getStorage(app);
+          } catch {
+            storage = null;
+          }
+        }
+        state.firebaseConfigured = true;
+        state.firebaseInitError = null;
+
+        onAuthStateChanged(auth, async (user) => {
+          state.user = user || null;
+          state.isAdmin = Boolean(user && isAdminUidConfigured() && user.uid === ADMIN_UID);
+          state.authResolved = true;
+
+          if (state.isAdmin) {
+            await fetchAdminWritings(true);
+          } else {
+            state.adminWritings = [];
+            state.adminLoaded = false;
+          }
+
+          if (state.currentRoute.name === 'admin' || state.currentRoute.name === 'reader') {
+            renderCurrentRoute({ preserveScroll: true });
+          }
+        });
+      } catch (err) {
+        state.firebaseConfigured = true;
+        state.firebaseInitError = mapFirebaseError(err);
+        state.authResolved = true;
+      }
+      updateConnectionFooterLabel();
+    }
+
+    /** Ambil seluruh tulisan berstatus published. Diurutkan di memori agar tanpa composite index. */
+    async function fetchPublishedWritings(force = false) {
+      if (!state.firebaseConfigured || !db) {
+        state.publishedWritings = [];
+        state.publishedLoaded = true;
+        state.writingsLoading = false;
+        state.writingsError = null;
+        return;
+      }
+      if (state.publishedLoaded && !force) return;
+
+      state.writingsLoading = true;
+      state.writingsError = null;
+
+      try {
+        const q = query(collection(db, WRITINGS_COLLECTION), where('status', '==', 'published'));
+        const snapshot = await getDocs(q);
+        const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => {
+          const timeA = tsToMillis(a.publishedAt) || tsToMillis(a.createdAt);
+          const timeB = tsToMillis(b.publishedAt) || tsToMillis(b.createdAt);
+          return timeB - timeA;
+        });
+        state.publishedWritings = list;
+        state.publishedLoaded = true;
+      } catch (err) {
+        console.error('Gagal mengambil tulisan publik:', err);
+        state.writingsError = mapFirebaseError(err);
+      } finally {
+        state.writingsLoading = false;
+        updateConnectionFooterLabel();
+      }
+    }
+
+    /** Ambil seluruh tulisan (draft & published) khusus Admin terautentikasi. */
+    async function fetchAdminWritings(force = false) {
+      if (!db || !state.user || !state.isAdmin) return;
+      if (state.adminLoaded && !force) return;
+
+      state.adminLoading = true;
+      state.adminError = null;
+
+      try {
+        const snapshot = await getDocs(collection(db, WRITINGS_COLLECTION));
+        const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => {
+          const timeA = tsToMillis(a.updatedAt) || tsToMillis(a.createdAt);
+          const timeB = tsToMillis(b.updatedAt) || tsToMillis(b.createdAt);
+          return timeB - timeA;
+        });
+        state.adminWritings = list;
+        state.adminLoaded = true;
+      } catch (err) {
+        console.error('Gagal mengambil daftar admin:', err);
+        state.adminError = mapFirebaseError(err);
+      } finally {
+        state.adminLoading = false;
+      }
+    }
+
+    /** Ambil profil penulis opsional dari settings/profile (bila sudah diisi admin). */
+    async function fetchAuthorProfile(force = false) {
+      if (!state.firebaseConfigured || !db) {
+        state.profileLoaded = true;
+        return;
+      }
+      if (state.profileLoaded && !force) return;
+      try {
+        const ref = doc(db, PROFILE_DOC_PATH[0], PROFILE_DOC_PATH[1]);
+        const snap = await getDoc(ref);
+        state.authorProfile = snap.exists() ? snap.data() : null;
+      } catch {
+        // Jika koleksi settings belum diberi izin rules, biarkan kosong dengan tenang
+        state.authorProfile = null;
+      } finally {
+        state.profileLoaded = true;
+      }
+    }
+
+    /** Sinkronkan kembali daftar admin dan publik setelah mutasi CRUD. */
+    async function refreshAllWritings() {
+      await Promise.all([
+        fetchPublishedWritings(true),
+        state.isAdmin ? fetchAdminWritings(true) : Promise.resolve(),
+      ]);
+    }
+
+    /** Simpan tulisan baru atau perbarui tulisan yang ada. */
+    async function saveWriting(payload, editingId = null) {
+      if (!db || !state.user || !state.isAdmin) {
+        throw new Error('Akses admin diperlukan untuk menyimpan tulisan.');
+      }
+      if (editingId) {
+        const ref = doc(db, WRITINGS_COLLECTION, editingId);
+        await updateDoc(ref, {
+          ...payload,
+          updatedAt: serverTimestamp(),
+        });
+        return editingId;
+      } else {
+        const docRef = await addDoc(collection(db, WRITINGS_COLLECTION), {
+          ...payload,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        return docRef.id;
+      }
+    }
+
+    async function deleteWritingById(id) {
+      if (!db || !state.user || !state.isAdmin) {
+        throw new Error('Akses admin diperlukan untuk menghapus tulisan.');
+      }
+      await deleteDoc(doc(db, WRITINGS_COLLECTION, id));
+    }
+
+    async function uploadCoverToStorage(file) {
+      if (!storage) {
+        throw new Error('Firebase Storage belum dikonfigurasi. Anda dapat menempelkan URL gambar sampul secara langsung.');
+      }
+      if (!state.user || !state.isAdmin) {
+        throw new Error('Akses admin diperlukan untuk mengunggah gambar.');
+      }
+      if (!file.type.startsWith('image/')) {
+        throw new Error('Format berkas harus berupa gambar (JPG, PNG, WebP).');
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error('Ukuran gambar sampul maksimal 5 MB.');
+      }
+      const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const fileRef = storageRef(storage, path);
+      await uploadBytes(fileRef, file);
+      return getDownloadURL(fileRef);
+    }
+
+    /* =====================================================================
+     * 6. KOMPONEN TEMPLATE EDITORIAL (Reusable UI Fragments)
+     * ===================================================================== */
+
+    function renderSkeletonCards(count = 3) {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          ${Array.from({ length: count })
+            .map(
+              () => `
+            <div class="space-y-4">
+              <div class="w-full aspect-[16/10] rounded-xl skeleton"></div>
+              <div class="flex items-center gap-3">
+                <div class="h-3 w-16 rounded-full skeleton"></div>
+                <div class="h-3 w-24 rounded-full skeleton"></div>
+              </div>
+              <div class="h-7 w-4/5 rounded skeleton"></div>
+              <div class="space-y-2">
+                <div class="h-3.5 w-full rounded skeleton"></div>
+                <div class="h-3.5 w-2/3 rounded skeleton"></div>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderEmptyState(compact = false) {
+      if (compact) {
+        return `
+          <div class="py-10 px-6 text-center rounded-2xl border border-dashed border-hairline bg-surface/50">
+            <p class="font-serif italic text-muted text-base">
+              Belum ada aksara yang dititipkan di sini.
+            </p>
+          </div>
+        `;
+      }
+      return `
+        <div class="py-20 sm:py-28 px-6 text-center rounded-2xl border border-dashed border-hairline bg-surface/45">
+          <div class="w-10 h-px bg-beige mx-auto mb-7"></div>
+          <p class="font-display text-2xl sm:text-3xl text-ink font-normal tracking-wide leading-snug">
+            Belum ada aksara yang dititipkan di sini.
+          </p>
+          <p class="mt-3 font-serif italic text-muted text-base sm:text-lg max-w-md mx-auto leading-relaxed">
+            Barangkali, halaman pertama sedang menunggu untuk dituliskan.
+          </p>
+          <div class="w-10 h-px bg-beige mx-auto mt-7"></div>
+        </div>
+      `;
+    }
+
+    function renderErrorState(message, retryCallbackName = 'retryFetchPublic') {
+      return `
+        <div class="py-16 px-6 text-center rounded-2xl border border-hairline bg-surface/70 max-w-xl mx-auto">
+          <p class="text-xs uppercase tracking-[0.14em] text-crimson mb-3">Koneksi Terkendala</p>
+          <p class="font-display text-2xl text-ink mb-2">Arsip belum dapat dimuat.</p>
+          <p class="text-sm text-muted leading-relaxed mb-6">${escapeHtml(message)}</p>
+          <button
+            type="button"
+            data-action="${escapeHtml(retryCallbackName)}"
+            class="px-6 py-2.5 rounded-full border border-hairline bg-ivory text-sm text-ink hover:bg-subtle transition-colors"
+          >
+            Muat Ulang
+          </button>
+        </div>
+      `;
+    }
+
+    function renderWritingCard(writing) {
+      const safeCover = sanitizeUrl(writing.coverImage, false);
+      const dateStr = formatDateId(writing.publishedAt || writing.createdAt);
+      const excerpt = getExcerpt(writing, 145);
+      const readingTime = writing.readingTime || computeReadingTime(writing.content);
+
+      return `
+        <article class="group flex flex-col">
+          <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="block flex-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-umber rounded-xl">
+            ${
+              safeCover
+                ? `
+              <div data-cover-wrapper class="w-full aspect-[16/10] overflow-hidden rounded-xl bg-subtle mb-5 border border-hairline/70">
+                <img
+                  src="${escapeHtml(safeCover)}"
+                  alt="${escapeHtml(writing.title)}"
+                  loading="lazy"
+                  onerror="handleCoverImageError(this)"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+            `
+                : `
+              <div class="w-full h-px bg-hairline mb-5 group-hover:bg-umber transition-colors"></div>
+            `
+            }
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.12em] text-faint mb-3">
+              <span class="text-umber font-medium">${escapeHtml(writing.category || 'Catatan')}</span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(dateStr)}</span>
+              ${
+                writing.featured
+                  ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-linen text-umber text-[10px] tracking-[0.08em]">Unggulan</span>`
+                  : ''
+              }
+            </div>
+
+            <h3 class="font-display text-[1.7rem] sm:text-[1.85rem] leading-[1.2] text-ink font-medium group-hover:text-umber transition-colors mb-2.5">
+              ${escapeHtml(writing.title)}
+            </h3>
+
+            ${
+              excerpt
+                ? `<p class="font-serif text-[1.02rem] leading-relaxed text-muted line-clamp-3 mb-4">${escapeHtml(excerpt)}</p>`
+                : ''
+            }
+
+            <div class="mt-auto pt-1 flex items-center justify-between text-xs text-faint">
+              <span>${readingTime} menit membaca</span>
+              <span class="inline-flex items-center gap-1.5 text-ink/80 group-hover:text-ink transition-colors">
+                <span>Baca</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="M13 6l6 6-6 6"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      `;
+    }
+
+    function renderFeaturedSpotlight(writing) {
+      const safeCover = sanitizeUrl(writing.coverImage, false);
+      const dateStr = formatDateId(writing.publishedAt || writing.createdAt);
+      const excerpt = getExcerpt(writing, 220);
+      const readingTime = writing.readingTime || computeReadingTime(writing.content);
+
+      return `
+        <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="group block rounded-2xl bg-surface border border-hairline overflow-hidden transition-shadow duration-500 hover:shadow-[0_18px_45px_-28px_rgba(28,27,25,0.22)]">
+          <div class="grid grid-cols-1 ${safeCover ? 'lg:grid-cols-12' : ''} items-stretch">
+            ${
+              safeCover
+                ? `
+              <div data-cover-wrapper class="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-subtle">
+                <img
+                  src="${escapeHtml(safeCover)}"
+                  alt="${escapeHtml(writing.title)}"
+                  onerror="handleCoverImageError(this)"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+            `
+                : ''
+            }
+            <div class="${safeCover ? 'lg:col-span-6' : 'max-w-3xl'} p-7 sm:p-10 lg:p-14 flex flex-col justify-center">
+              <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.14em] text-umber mb-5">
+                <span class="px-2.5 py-1 rounded-full bg-linen font-medium">Pilihan Editor</span>
+                <span>${escapeHtml(writing.category || 'Catatan')}</span>
+                <span class="text-faint">${escapeHtml(dateStr)}</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.15] text-ink font-medium group-hover:text-umber transition-colors mb-4">
+                ${escapeHtml(writing.title)}
+              </h3>
+              ${
+                excerpt
+                  ? `<p class="font-serif text-lg leading-[1.75] text-muted mb-8 line-clamp-3">${escapeHtml(excerpt)}</p>`
+                  : ''
+              }
+              <div class="flex items-center gap-5 text-xs uppercase tracking-[0.1em] text-ink">
+                <span class="inline-flex items-center gap-2 border-b border-ink pb-1 group-hover:border-umber group-hover:text-umber transition-colors">
+                  Baca Selengkapnya
+                  <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M13 6l6 6-6 6"></path>
+                  </svg>
+                </span>
+                <span class="text-faint tracking-normal normal-case text-xs">${readingTime} menit membaca</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    /* =====================================================================
+     * 7. HALAMAN 1: BERANDA
+     * ===================================================================== */
+
+    async function renderHome() {
+      updateMetaTags({
+        title: '',
+        description: `${SITE_TAGLINE} Kumpulan sastra, filsafat, refleksi kehidupan, esai, prosa, puisi, dan catatan perjalanan batin.`,
+      });
+
+      const container = document.getElementById('main-content');
+      const paint = () => {
+        const writings = state.publishedWritings;
+        const featured = writings.filter((w) => w.featured === true);
+        const latest = writings.slice(0, 6);
+
+        const categoryCounts = {};
+        CATEGORIES.forEach((c) => {
+          categoryCounts[c] = 0;
+        });
+        writings.forEach((w) => {
+          if (categoryCounts[w.category] !== undefined) {
+            categoryCounts[w.category] += 1;
+          }
+        });
+
+        let latestHtml = '';
+        if (state.writingsLoading) {
+          latestHtml = renderSkeletonCards(3);
+        } else if (state.writingsError) {
+          latestHtml = renderErrorState(state.writingsError);
+        } else if (latest.length === 0) {
+          latestHtml = renderEmptyState(false);
+        } else {
+          latestHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              ${latest.map(renderWritingCard).join('')}
+            </div>
+          `;
+        }
+
+        let featuredSectionHtml = '';
+        if (!state.writingsLoading && !state.writingsError && featured.length > 0) {
+          const [primaryFeatured, ...otherFeatured] = featured;
+          featuredSectionHtml = `
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+              <div class="flex items-end justify-between border-b border-hairline pb-4 mb-10">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Kurasi Redaksi</p>
+                  <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Pilihan Editor</h2>
+                </div>
+                <a href="#/arsip" class="text-xs uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors hidden sm:inline-block">
+                  Lihat Arsip &rarr;
+                </a>
+              </div>
+              ${renderFeaturedSpotlight(primaryFeatured)}
+              ${
+                otherFeatured.length > 0
+                  ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 mt-12">
+                  ${otherFeatured.slice(0, 3).map(renderWritingCard).join('')}
+                </div>
+              `
+                  : ''
+              }
+            </section>
+          `;
+        } else if (!state.writingsLoading && !state.writingsError && writings.length === 0) {
+          featuredSectionHtml = `
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-8">
+              <div class="flex items-end justify-between border-b border-hairline pb-4 mb-8">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Kurasi Redaksi</p>
+                  <h2 class="font-display text-3xl text-ink font-normal">Pilihan Editor</h2>
+                </div>
+              </div>
+              ${renderEmptyState(true)}
+            </section>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="view-enter">
+            <!-- Hero Section -->
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">
+              <div class="max-w-3xl">
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-umber mb-7">
+                  Jurnal Sastra Digital &amp; Arsip Pribadi
+                </p>
+                <h1 class="font-display text-[2.65rem] sm:text-[4rem] lg:text-[4.65rem] leading-[1.08] font-normal text-ink tracking-[-0.015em]">
+                  Ada hal-hal yang hanya bisa disampaikan melalui kata.
+                </h1>
+                <p class="mt-8 font-serif text-lg sm:text-[1.32rem] leading-[1.78] text-muted max-w-2xl">
+                  Aksara Jiwa adalah ruang tenang untuk menyimpan pemikiran, perasaan, dan pertanyaan-pertanyaan tentang kehidupan — tentang hal-hal yang tak selalu mampu diucapkan.
+                </p>
+                <div class="mt-11 flex flex-wrap items-center gap-4 sm:gap-6">
+                  <a
+                    href="#/arsip"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-all duration-300 shadow-sm"
+                  >
+                    <span>Jelajahi Tulisan</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="M13 6l6 6-6 6"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="#/tentang"
+                    class="inline-flex items-center py-3 px-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink border-b border-transparent hover:border-ink transition-all"
+                  >
+                    Tentang Jurnal Ini
+                  </a>
+                </div>
+              </div>
+              <div class="mt-20 sm:mt-24 h-px bg-hairline"></div>
+            </section>
+
+            <!-- Tulisan Terbaru -->
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4 mb-10">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Arsip Terkini</p>
+                  <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Tulisan Terbaru</h2>
+                </div>
+                <a href="#/arsip" class="text-xs uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">
+                  Seluruh Arsip &rarr;
+                </a>
+              </div>
+              ${latestHtml}
+            </section>
+
+            <!-- Pilihan Editor / Tulisan Unggulan -->
+            ${featuredSectionHtml}
+
+            <!-- Bagian Kategori -->
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+              <div class="border-b border-hairline pb-4 mb-10">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Peta Rubrik</p>
+                <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Telusuri Kategori</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                ${CATEGORIES.map(
+                  (cat) => `
+                  <a
+                    href="#/arsip?kategori=${encodeURIComponent(cat)}"
+                    class="group p-6 rounded-xl bg-surface/70 border border-hairline hover:border-beige hover:bg-surface transition-all duration-300 flex flex-col justify-between min-h-[138px]"
+                  >
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-display text-2xl text-ink group-hover:text-umber transition-colors">${escapeHtml(cat)}</h3>
+                      <span class="text-[11px] text-faint tabular-nums pt-1">${categoryCounts[cat]} tulisan</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed mt-3">${escapeHtml(CATEGORY_DESCRIPTIONS[cat])}</p>
+                  </a>
+                `
+                ).join('')}
+                <a
+                  href="#/arsip"
+                  class="group p-6 rounded-xl bg-subtle/60 border border-dashed border-hairline hover:border-umber transition-all duration-300 flex flex-col justify-between min-h-[138px]"
+                >
+                  <span class="font-display text-2xl text-ink group-hover:text-umber transition-colors">Semua Aksara</span>
+                  <span class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.1em] text-umber mt-3">
+                    <span>Buka Arsip</span>
+                    <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="M13 6l6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </section>
+          </div>
+        `;
+
+        bindRetryActions();
+      };
+
+      if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
+        state.writingsLoading = true;
+        paint();
+        await fetchPublishedWritings(true);
+      }
+      paint();
+    }
+
+    /* =====================================================================
+     * 8. HALAMAN 2: ARSIP TULISAN
+     * ===================================================================== */
+
+    async function renderArchive(queryParams = {}) {
+      if (queryParams.kategori && (queryParams.kategori === 'Semua' || CATEGORIES.includes(queryParams.kategori))) {
+        state.archive.category = queryParams.kategori;
+      } else if (queryParams.kategori === undefined && !queryParams.preserve) {
+        state.archive.category = 'Semua';
+      }
+      if (typeof queryParams.q === 'string') {
+        state.archive.query = queryParams.q;
+      }
+      if (queryParams.urut === 'terlama' || queryParams.urut === 'terbaru') {
+        state.archive.sort = queryParams.urut;
+      }
+
+      updateMetaTags({
+        title: 'Arsip Tulisan',
+        description: 'Jelajahi seluruh arsip sastra, puisi, prosa, filsafat, refleksi, esai, dan catatan di Aksara Jiwa.',
+      });
+
+      const container = document.getElementById('main-content');
+
+      const getFilteredList = () => {
+        const q = state.archive.query.trim().toLowerCase();
+        const cat = state.archive.category;
+        const filtered = state.publishedWritings.filter((w) => {
+          if (cat !== 'Semua' && w.category !== cat) return false;
+          if (!q) return true;
+          const haystack = `${w.title || ''} ${w.subtitle || ''} ${stripHtml(w.content)} ${w.category || ''}`.toLowerCase();
+          return haystack.includes(q);
+        });
+        filtered.sort((a, b) => {
+          const ta = tsToMillis(a.publishedAt) || tsToMillis(a.createdAt);
+          const tb = tsToMillis(b.publishedAt) || tsToMillis(b.createdAt);
+          return state.archive.sort === 'terlama' ? ta - tb : tb - ta;
+        });
+        return filtered;
+      };
+
+      const paintListOnly = () => {
+        const listSlot = document.getElementById('archive-results-slot');
+        const countSlot = document.getElementById('archive-count-label');
+        if (!listSlot) return;
+
+        if (state.writingsLoading) {
+          listSlot.innerHTML = renderSkeletonCards(6);
+          if (countSlot) countSlot.textContent = 'Memuat arsip...';
+          return;
+        }
+        if (state.writingsError) {
+          listSlot.innerHTML = renderErrorState(state.writingsError);
+          if (countSlot) countSlot.textContent = '';
+          bindRetryActions();
+          return;
+        }
+
+        const filtered = getFilteredList();
+        const total = state.publishedWritings.length;
+
+        if (countSlot) {
+          countSlot.textContent =
+            total === 0
+              ? '0 tulisan tersimpan'
+              : `${filtered.length} tulisan ditampilkan`;
+        }
+
+        if (total === 0) {
+          listSlot.innerHTML = renderEmptyState(false);
+          return;
+        }
+
+        if (filtered.length === 0) {
+          listSlot.innerHTML = `
+            <div class="py-16 px-6 text-center rounded-2xl border border-dashed border-hairline bg-surface/50">
+              <p class="font-display text-2xl text-ink mb-2">Tidak ada aksara yang sesuai.</p>
+              <p class="text-sm text-muted mb-6">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+              <button
+                type="button"
+                id="btn-reset-archive-filters"
+                class="px-5 py-2.5 rounded-full border border-hairline bg-ivory text-xs uppercase tracking-[0.1em] text-ink hover:bg-subtle transition-colors"
+              >
+                Tampilkan Semua Tulisan
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-reset-archive-filters')?.addEventListener('click', () => {
+            state.archive = { category: 'Semua', query: '', sort: 'terbaru', visibleCount: ARCHIVE_PAGE_SIZE };
+            renderArchive({ kategori: 'Semua', q: '', urut: 'terbaru' });
+          });
+          return;
+        }
+
+        const visible = filtered.slice(0, state.archive.visibleCount);
+        const remaining = filtered.length - visible.length;
+
+        listSlot.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            ${visible.map(renderWritingCard).join('')}
+          </div>
+          ${
+            remaining > 0
+              ? `
+            <div class="mt-16 text-center">
+              <button
+                type="button"
+                id="btn-load-more"
+                class="px-8 py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:border-ink hover:bg-subtle transition-all"
+              >
+                Muat Lebih Banyak (${remaining} tersisa)
+              </button>
+            </div>
+          `
+              : ''
+          }
+        `;
+
+        document.getElementById('btn-load-more')?.addEventListener('click', () => {
+          state.archive.visibleCount += ARCHIVE_PAGE_SIZE;
+          paintListOnly();
+        });
+      };
+
+      container.innerHTML = `
+        <div class="view-enter max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
+          <!-- Page Title -->
+          <div class="max-w-2xl mb-12">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-umber mb-3">Indeks Karya</p>
+            <h1 class="font-display text-4xl sm:text-6xl font-normal text-ink tracking-[-0.01em] mb-4">
+              Arsip Tulisan
+            </h1>
+            <p class="font-serif text-lg text-muted leading-relaxed">
+              Seluruh tulisan yang telah diterbitkan tersimpan di sini, tersusun berdasarkan ruang gagasan dan waktu.
+            </p>
+          </div>
+
+          <!-- Filter, Search & Sort Controls -->
+          <div class="space-y-5 border-t border-b border-hairline py-6 mb-12">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+              <!-- Search Input -->
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-faint absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input
+                  id="archive-search-input"
+                  type="search"
+                  value="${escapeHtml(state.archive.query)}"
+                  placeholder="Cari berdasarkan judul atau isi tulisan..."
+                  class="w-full pl-11 pr-4 py-2.5 rounded-full bg-surface border border-hairline text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber transition-colors"
+                />
+              </div>
+
+              <!-- Sort Select -->
+              <div class="flex items-center justify-between md:justify-end gap-4">
+                <span id="archive-count-label" class="text-xs text-faint whitespace-nowrap"></span>
+                <label for="archive-sort-select" class="sr-only">Urutkan tulisan</label>
+                <select
+                  id="archive-sort-select"
+                  class="px-4 py-2.5 rounded-full bg-surface border border-hairline text-sm text-ink focus:outline-none focus:border-umber cursor-pointer"
+                >
+                  <option value="terbaru" ${state.archive.sort === 'terbaru' ? 'selected' : ''}>Terbaru</option>
+                  <option value="terlama" ${state.archive.sort === 'terlama' ? 'selected' : ''}>Terlama</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="archive-category-pills">
+              ${['Semua', ...CATEGORIES]
+                .map((cat) => {
+                  const active = state.archive.category === cat;
+                  return `
+                    <button
+                      type="button"
+                      data-cat="${escapeHtml(cat)}"
+                      class="whitespace-nowrap px-4 py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
+                        active
+                          ? 'bg-ink text-ivory border-ink'
+                          : 'bg-transparent text-muted border-hairline hover:border-beige hover:text-ink'
+                      }"
+                    >
+                      ${escapeHtml(cat)}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Archive Grid Slot -->
+          <div id="archive-results-slot"></div>
+        </div>
+      `;
+
+      // Events
+      const searchInput = document.getElementById('archive-search-input');
+      const sortSelect = document.getElementById('archive-sort-select');
+      const pillsWrap = document.getElementById('archive-category-pills');
+
+      searchInput?.addEventListener('input', (e) => {
+        state.archive.query = e.target.value;
+        state.archive.visibleCount = ARCHIVE_PAGE_SIZE;
+        paintListOnly();
+      });
+
+      sortSelect?.addEventListener('change', (e) => {
+        state.archive.sort = e.target.value;
+        state.archive.visibleCount = ARCHIVE_PAGE_SIZE;
+        paintListOnly();
+      });
+
+      pillsWrap?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        const selected = btn.getAttribute('data-cat');
+        state.archive.category = selected;
+        state.archive.visibleCount = ARCHIVE_PAGE_SIZE;
+        pillsWrap.querySelectorAll('button[data-cat]').forEach((b) => {
+          const isAct = b.getAttribute('data-cat') === selected;
+          b.className = `whitespace-nowrap px-4 py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
+            isAct
+              ? 'bg-ink text-ivory border-ink'
+              : 'bg-transparent text-muted border-hairline hover:border-beige hover:text-ink'
+          }`;
+        });
+        paintListOnly();
+      });
+
+      if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
+        state.writingsLoading = true;
+        paintListOnly();
+        await fetchPublishedWritings(true);
+      }
+      paintListOnly();
+    }
+
+    /* =====================================================================
+     * 9. HALAMAN 3: MEMBACA TULISAN
+     * ===================================================================== */
+
+    function attachReadingProgress() {
+      detachReadingProgress();
+      const track = document.getElementById('reading-progress-track');
+      const bar = document.getElementById('reading-progress-bar');
+      if (!track || !bar) return;
+
+      track.classList.add('active');
+      const update = () => {
+        const articleEl = document.getElementById('reading-article-body');
+        if (!articleEl) {
+          bar.style.width = '0%';
+          return;
+        }
+        const rect = articleEl.getBoundingClientRect();
+        const articleTop = rect.top + window.scrollY;
+        const articleHeight = articleEl.offsetHeight;
+        const viewportH = window.innerHeight;
+        const end = articleTop + articleHeight - viewportH * 0.65;
+        const denom = Math.max(1, end - Math.max(0, articleTop - 120));
+        const pct = Math.min(100, Math.max(0, ((window.scrollY - Math.max(0, articleTop - 120)) / denom) * 100));
+        bar.style.width = `${pct.toFixed(1)}%`;
+      };
+
+      readingScrollHandler = update;
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      setTimeout(update, 60);
+    }
+
+    function detachReadingProgress() {
+      const track = document.getElementById('reading-progress-track');
+      const bar = document.getElementById('reading-progress-bar');
+      if (readingScrollHandler) {
+        window.removeEventListener('scroll', readingScrollHandler);
+        window.removeEventListener('resize', readingScrollHandler);
+        readingScrollHandler = null;
+      }
+      if (track) track.classList.remove('active');
+      if (bar) bar.style.width = '0%';
+    }
+
+    async function renderReader(slug) {
+      const container = document.getElementById('main-content');
+      if (!slug) {
+        window.location.hash = '#/arsip';
+        return;
+      }
+
+      if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
+        container.innerHTML = `
+          <div class="max-w-[720px] mx-auto px-5 sm:px-8 py-20 space-y-6">
+            <div class="h-4 w-28 rounded skeleton"></div>
+            <div class="h-12 w-full rounded skeleton"></div>
+            <div class="h-12 w-3/4 rounded skeleton"></div>
+            <div class="h-6 w-1/2 rounded skeleton"></div>
+            <div class="pt-8 space-y-4">
+              <div class="h-4 w-full rounded skeleton"></div>
+              <div class="h-4 w-full rounded skeleton"></div>
+              <div class="h-4 w-5/6 rounded skeleton"></div>
+            </div>
+          </div>
+        `;
+        await fetchPublishedWritings(true);
+      }
+
+      if (state.isAdmin && !state.adminLoaded) {
+        await fetchAdminWritings(true);
+      }
+
+      let writing = state.publishedWritings.find((w) => w.slug === slug);
+      let isDraftPreview = false;
+      if (!writing && state.isAdmin) {
+        writing = state.adminWritings.find((w) => w.slug === slug);
+        if (writing && writing.status !== 'published') isDraftPreview = true;
+      }
+
+      if (!writing) {
+        detachReadingProgress();
+        updateMetaTags({ title: 'Tulisan Tidak Ditemukan' });
+        container.innerHTML = `
+          <div class="view-enter max-w-xl mx-auto px-5 sm:px-8 py-28 text-center">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-faint mb-4">Tidak Tersedia</p>
+            <h1 class="font-display text-3xl sm:text-4xl text-ink mb-4">Tulisan ini belum tersedia atau telah dipindahkan.</h1>
+            <p class="font-serif italic text-muted mb-8">Silakan kembali ke arsip untuk menelusuri tulisan lainnya.</p>
+            <a
+              href="#/arsip"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] hover:bg-charcoal transition-colors"
+            >
+              &larr; Kembali ke Arsip
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const safeCover = sanitizeUrl(writing.coverImage, false);
+      const safeContent = sanitizeHtml(writing.content);
+      const dateStr = formatDateId(writing.publishedAt || writing.createdAt);
+      const readingTime = writing.readingTime || computeReadingTime(writing.content);
+      const canonicalUrl = `${window.location.origin}${window.location.pathname}#/tulisan/${encodeURIComponent(writing.slug)}`;
+
+      updateMetaTags({
+        title: writing.title,
+        description: getExcerpt(writing, 160),
+        image: safeCover || undefined,
+        url: canonicalUrl,
+      });
+
+      // Tulisan terkait (prioritas kategori yang sama, kecuali tulisan ini sendiri)
+      const sameCategory = state.publishedWritings.filter(
+        (w) => w.id !== writing.id && w.category === writing.category
+      );
+      const others = state.publishedWritings.filter(
+        (w) => w.id !== writing.id && w.category !== writing.category
+      );
+      const related = [...sameCategory, ...others].slice(0, 3);
+
+      const shareText = `${writing.title} — ${SITE_NAME}`;
+
+      container.innerHTML = `
+        <article class="view-enter">
+          ${
+            isDraftPreview
+              ? `
+            <div class="bg-linen border-b border-beige/60 px-5 py-3 text-center">
+              <p class="text-xs tracking-[0.06em] text-umber font-medium">
+                Mode Pratinjau Draft — Tulisan ini belum dipublikasikan dan tidak terlihat oleh pengunjung umum.
+                <a href="#/admin/edit/${encodeURIComponent(writing.id)}" class="underline ml-2 text-ink">Kembali ke Editor</a>
+              </p>
+            </div>
+          `
+              : ''
+          }
+
+          <!-- Reading Top Bar -->
+          <div class="max-w-[740px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 flex items-center justify-between gap-4">
+            <a
+              href="#/arsip"
+              class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-1"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"></path>
+                <path d="M11 18l-6-6 6-6"></path>
+              </svg>
+              <span>Kembali ke Arsip</span>
+            </a>
+
+            <button
+              type="button"
+              id="btn-share-top"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-surface text-xs tracking-[0.06em] text-muted hover:text-ink hover:border-beige transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <path d="M8.59 13.51l6.83 3.98"></path>
+                <path d="M15.41 6.51l-6.82 3.98"></path>
+              </svg>
+              <span>Bagikan</span>
+            </button>
+          </div>
+
+          <!-- Editorial Article Header -->
+          <header class="max-w-[740px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 text-center">
+            <a
+              href="#/arsip?kategori=${encodeURIComponent(writing.category || 'Catatan')}"
+              class="inline-block text-[11px] uppercase tracking-[0.2em] text-umber hover:text-ink transition-colors mb-5"
+            >
+              ${escapeHtml(writing.category || 'Catatan')}
+            </a>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-normal text-ink tracking-[-0.012em] mb-5">
+              ${escapeHtml(writing.title)}
+            </h1>
+            ${
+              writing.subtitle
+                ? `<p class="font-serif italic text-lg sm:text-xl leading-relaxed text-muted max-w-2xl mx-auto mb-7">${escapeHtml(writing.subtitle)}</p>`
+                : ''
+            }
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-faint tracking-wide pt-2">
+              <span>${escapeHtml(dateStr)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${readingTime} menit membaca</span>
+              ${
+                state.isAdmin
+                  ? `
+                <span aria-hidden="true">·</span>
+                <a href="#/admin/edit/${encodeURIComponent(writing.id)}" class="text-umber hover:text-ink underline underline-offset-4">Sunting</a>
+              `
+                  : ''
+              }
+            </div>
+          </header>
+
+          ${
+            safeCover
+              ? `
+            <div class="max-w-[960px] mx-auto px-5 sm:px-8 mt-4 mb-12 sm:mb-16">
+              <div data-cover-wrapper class="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-hairline bg-subtle">
+                <img
+                  src="${escapeHtml(safeCover)}"
+                  alt="${escapeHtml(writing.title)}"
+                  onerror="handleCoverImageError(this)"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          `
+              : `<div class="max-w-[120px] h-px bg-beige mx-auto my-10"></div>`
+          }
+
+          <!-- Reading Body -->
+          <div id="reading-article-body" class="max-w-[68ch] mx-auto px-5 sm:px-8 pb-16 prose-editorial">
+            ${safeContent || '<p class="italic text-faint">Belum ada isi tulisan.</p>'}
+          </div>
+
+          <!-- Ornamental End & Share Actions -->
+          <div class="max-w-[68ch] mx-auto px-5 sm:px-8 pb-16">
+            <div class="text-center text-faint tracking-[0.5em] text-sm py-6" aria-hidden="true">· · ·</div>
+            <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-xs uppercase tracking-[0.12em] text-faint">
+                Bagikan tulisan ini
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  id="btn-copy-link"
+                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                >
+                  Salin Tautan
+                </button>
+                <a
+                  href="https://wa.me/?text=${encodeURIComponent(`${shareText}\n${canonicalUrl}`)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonicalUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                >
+                  X / Twitter
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tulisan Terkait -->
+          ${
+            related.length > 0
+              ? `
+            <section class="border-t border-hairline bg-subtle/35 py-16 sm:py-20">
+              <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+                <div class="flex items-end justify-between mb-10">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Bacaan Lanjutan</p>
+                    <h2 class="font-display text-3xl text-ink font-normal">Tulisan Terkait</h2>
+                  </div>
+                  <a href="#/arsip" class="text-xs uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">
+                    Semua &rarr;
+                  </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+                  ${related.map(renderWritingCard).join('')}
+                </div>
+              </div>
+            </section>
+          `
+              : ''
+          }
+        </article>
+      `;
+
+      const handleCopy = () => {
+        if (copyToClipboard(canonicalUrl)) {
+          showToast('Tautan tulisan disalin ke papan klip.', 'success');
+        } else {
+          showToast('Tidak dapat menyalin tautan secara otomatis.', 'error');
+        }
+      };
+
+      document.getElementById('btn-copy-link')?.addEventListener('click', handleCopy);
+      document.getElementById('btn-share-top')?.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: writing.title, text: shareText, url: canonicalUrl });
+            return;
+          } catch {
+            // Pengguna membatalkan atau iframe menolak — lanjut ke salin tautan
+          }
+        }
+        handleCopy();
+      });
+
+      attachReadingProgress();
+    }
+
+    /* =====================================================================
+     * 10. HALAMAN 4: TENTANG
+     * ===================================================================== */
+
+    async function renderAbout() {
+      updateMetaTags({
+        title: 'Tentang',
+        description: 'Aksara Jiwa adalah ruang kecil untuk menyimpan hal-hal yang sering kali terlalu rumit untuk dijelaskan, tetapi terlalu berarti untuk dilupakan.',
+      });
+
+      const container = document.getElementById('main-content');
+      if (!state.profileLoaded && state.firebaseConfigured) {
+        await fetchAuthorProfile();
+      }
+
+      const profile = state.authorProfile;
+      const hasProfileContent = profile && (profile.name?.trim() || profile.bio?.trim());
+
+      container.innerHTML = `
+        <div class="view-enter max-w-[820px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+          <!-- Intro Label -->
+          <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-5">Tentang Jurnal</p>
+          <h1 class="font-display text-4xl sm:text-6xl leading-[1.1] font-normal text-ink mb-10">
+            AKSARA JIWA
+          </h1>
+
+          <!-- Required Narrative -->
+          <div class="prose-editorial max-w-[64ch] space-y-6 border-t border-b border-hairline py-10">
+            <p class="text-[1.25rem] sm:text-[1.42rem] leading-[1.85] text-ink">
+              Aksara Jiwa adalah ruang kecil untuk menyimpan hal-hal yang sering kali terlalu rumit untuk dijelaskan, tetapi terlalu berarti untuk dilupakan. Di sini, kata-kata menjadi cara untuk memahami kehidupan, manusia, waktu, kehilangan, harapan, dan segala hal yang tumbuh di antaranya.
+            </p>
+          </div>
+
+          <!-- Tagline Callout -->
+          <div class="py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-hairline">
+            <span class="text-xs uppercase tracking-[0.16em] text-faint">Prinsip Ruang</span>
+            <p class="font-serif italic text-xl text-charcoal sm:text-right">
+              “Tentang hal-hal yang tak selalu mampu diucapkan.”
+            </p>
+          </div>
+
+          <!-- Author Profile Section (Strictly Empty Until User Fills It In) -->
+          <section class="py-14 border-b border-hairline">
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-faint">Profil Penulis</p>
+              ${
+                state.isAdmin
+                  ? `<a href="#/admin/profil" class="text-xs text-umber hover:text-ink underline underline-offset-4">Sunting Profil</a>`
+                  : ''
+              }
+            </div>
+            ${
+              hasProfileContent
+                ? `
+              <div class="bg-surface border border-hairline rounded-2xl p-7 sm:p-10 space-y-4">
+                ${profile.name ? `<h2 class="font-display text-3xl text-ink">${escapeHtml(profile.name)}</h2>` : ''}
+                ${profile.role ? `<p class="text-xs uppercase tracking-[0.14em] text-umber">${escapeHtml(profile.role)}</p>` : ''}
+                ${
+                  profile.bio
+                    ? `<div class="prose-editorial text-[1.08rem] pt-2">${escapeHtml(profile.bio)
+                        .split(/\n+/)
+                        .map((p) => `<p>${p}</p>`)
+                        .join('')}</div>`
+                    : ''
+                }
+                ${
+                  profile.note
+                    ? `<p class="text-xs text-faint pt-3 border-t border-hairline/70">${escapeHtml(profile.note)}</p>`
+                    : ''
+                }
+              </div>
+            `
+                : `
+              <div class="rounded-2xl border border-dashed border-hairline bg-surface/50 p-8 sm:p-10 space-y-3">
+                <p class="font-display text-2xl text-ink/85">Ruang biografi penulis</p>
+                <p class="font-serif italic text-muted leading-relaxed max-w-xl">
+                  Bagian ini sengaja dibiarkan kosong agar dapat Anda isi sendiri sesuai identitas yang ingin diperkenalkan.
+                </p>
+                <p class="text-xs text-faint pt-2">
+                  Anda dapat mengisinya kapan saja melalui menu <strong>Ruang Redaksi &rarr; Profil Penulis</strong> setelah masuk sebagai admin.
+                </p>
+              </div>
+            `
+            }
+          </section>
+
+          <!-- Navigation CTA -->
+          <div class="pt-14 flex flex-wrap items-center gap-5">
+            <a
+              href="#/arsip"
+              class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
+            >
+              Jelajahi Arsip Tulisan
+            </a>
+            <a
+              href="#/"
+              class="text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors"
+            >
+              Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 11. HALAMAN 5: ADMIN / RUANG REDAKSI (Protected by Firebase Auth + UID)
+     * ===================================================================== */
+
+    async function renderAdmin(subView = 'list', editId = null) {
+      updateMetaTags({ title: 'Ruang Redaksi' });
+      const container = document.getElementById('main-content');
+
+      // 1. Jika firebaseConfig belum diisi
+      if (!state.firebaseConfigured) {
+        container.innerHTML = `
+          <div class="view-enter max-w-2xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+            <div class="bg-surface border border-hairline rounded-2xl p-8 sm:p-12 space-y-6 shadow-sm">
+              <div class="space-y-2">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-umber">Ruang Redaksi</p>
+                <h1 class="font-display text-3xl sm:text-4xl text-ink">Konfigurasi Firebase Diperlukan</h1>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Untuk menjaga keamanan dan penyimpanan permanen, halaman admin memerlukan konfigurasi Firebase milik Anda sendiri. Buka file <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">index.html</code> dan isi objek <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">firebaseConfig</code> serta konstanta <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">ADMIN_UID</code> di bagian atas script.
+              </p>
+              <div class="p-5 rounded-xl bg-ivory border border-hairline text-xs text-muted space-y-2 leading-relaxed">
+                <p class="font-medium text-ink uppercase tracking-[0.08em]">Checklist Aktivasi:</p>
+                <ol class="list-decimal pl-5 space-y-1">
+                  <li>Buat project baru di Firebase Console.</li>
+                  <li>Aktifkan Authentication (metode Email/Password) &amp; buat akun admin.</li>
+                  <li>Aktifkan Cloud Firestore &amp; pasang file <code class="text-ink">firestore.rules</code>.</li>
+                  <li>Salin <code class="text-ink">firebaseConfig</code> dan <code class="text-ink">ADMIN_UID</code> ke dalam <code class="text-ink">index.html</code>.</li>
+                </ol>
+              </div>
+              <a href="#/" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-ink border-b border-ink pb-1 hover:text-umber hover:border-umber transition-colors">
+                &larr; Kembali ke Beranda
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.firebaseInitError) {
+        container.innerHTML = `<div class="max-w-2xl mx-auto px-5 py-20">${renderErrorState(state.firebaseInitError, 'reloadApp')}</div>`;
+        bindRetryActions();
+        return;
+      }
+
+      // 2. Menunggu status auth awal selesai
+      if (!state.authResolved) {
+        container.innerHTML = `
+          <div class="max-w-md mx-auto px-5 py-28 text-center">
+            <div class="w-8 h-8 rounded-full border-2 border-hairline border-t-ink animate-spin mx-auto mb-4"></div>
+            <p class="text-xs uppercase tracking-[0.16em] text-faint">Memeriksa sesi redaksi...</p>
+          </div>
+        `;
+        return;
+      }
+
+      // 3. Jika belum login -> Form Login Firebase Auth
+      if (!state.user) {
+        container.innerHTML = `
+          <div class="view-enter max-w-md mx-auto px-5 sm:px-6 py-16 sm:py-24">
+            <div class="bg-surface border border-hairline rounded-2xl p-8 sm:p-10 shadow-[0_18px_45px_-30px_rgba(28,27,25,0.18)]">
+              <div class="text-center mb-8">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-2">Ruang Redaksi</p>
+                <h1 class="font-display text-3xl sm:text-4xl text-ink font-normal">Masuk Admin</h1>
+                <p class="text-xs text-muted mt-2">Dilindungi Firebase Authentication</p>
+              </div>
+
+              <form id="admin-login-form" class="space-y-5" novalidate>
+                <div class="space-y-1.5">
+                  <label for="login-email" class="block text-xs uppercase tracking-[0.08em] text-muted">Email</label>
+                  <input
+                    id="login-email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="nama@domain.com"
+                    class="w-full px-4 py-3 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber focus:bg-surface transition-colors"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="login-password" class="block text-xs uppercase tracking-[0.08em] text-muted">Kata Sandi</label>
+                  <div class="relative">
+                    <input
+                      id="login-password"
+                      type="password"
+                      required
+                      autocomplete="current-password"
+                      placeholder="Masukkan kata sandi"
+                      class="w-full px-4 py-3 pr-11 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber focus:bg-surface transition-colors"
+                    />
+                    <button
+                      type="button"
+                      id="btn-toggle-pwd"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-faint hover:text-ink transition-colors"
+                      aria-label="Tampilkan atau sembunyikan kata sandi"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <p id="login-error-msg" class="hidden text-xs text-crimson bg-crimson/5 border border-crimson/20 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
+
+                <button
+                  type="submit"
+                  id="btn-login-submit"
+                  class="w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+                >
+                  Masuk ke Ruang Redaksi
+                </button>
+              </form>
+
+              <div class="mt-7 text-center">
+                <a href="#/" class="text-xs text-faint hover:text-ink transition-colors">&larr; Kembali ke Aksara Jiwa</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const pwdInput = document.getElementById('login-password');
+        document.getElementById('btn-toggle-pwd')?.addEventListener('click', () => {
+          pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('login-email').value.trim();
+          const password = pwdInput.value;
+          const errorEl = document.getElementById('login-error-msg');
+          const submitBtn = document.getElementById('btn-login-submit');
+
+          errorEl.classList.add('hidden');
+          if (!email || !password) {
+            errorEl.textContent = 'Mohon lengkapi email dan kata sandi.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Memverifikasi...';
+
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+            showToast('Berhasil masuk ke Ruang Redaksi.', 'success');
+          } catch (err) {
+            errorEl.textContent = mapFirebaseError(err);
+            errorEl.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Masuk ke Ruang Redaksi';
+          }
+        });
+        return;
+      }
+
+      // 4. Sudah login tetapi UID tidak cocok / ADMIN_UID belum diisi
+      if (!state.isAdmin) {
+        const uidNotSet = !isAdminUidConfigured();
+        container.innerHTML = `
+          <div class="view-enter max-w-lg mx-auto px-5 sm:px-6 py-20">
+            <div class="bg-surface border border-hairline rounded-2xl p-8 sm:p-10 space-y-5 text-center">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-crimson">Akses Terbatas</p>
+              <h1 class="font-display text-3xl text-ink">
+                ${uidNotSet ? 'UID Admin Belum Ditetapkan' : 'Akun Tidak Memiliki Izin Admin'}
+              </h1>
+              <p class="text-sm text-muted leading-relaxed">
+                ${
+                  uidNotSet
+                    ? 'Anda berhasil masuk ke Firebase Auth, namun konstanta <code>ADMIN_UID</code> di dalam <code>index.html</code> masih kosong. Salin UID di bawah ini lalu tempelkan pada <code>ADMIN_UID</code> dan <code>firestore.rules</code>.'
+                    : 'Akun ini tidak terdaftar sebagai admin resmi Aksara Jiwa. Pastikan UID Anda sesuai dengan konfigurasi <code>ADMIN_UID</code> dan Security Rules.'
+                }
+              </p>
+              <div class="p-4 rounded-xl bg-ivory border border-hairline text-left space-y-2">
+                <p class="text-[11px] uppercase tracking-[0.12em] text-faint">Email Aktif</p>
+                <p class="text-sm text-ink break-all">${escapeHtml(state.user.email || '—')}</p>
+                <p class="text-[11px] uppercase tracking-[0.12em] text-faint pt-2">UID Anda</p>
+                <div class="flex items-center gap-2">
+                  <code class="flex-1 text-xs bg-surface border border-hairline rounded-lg px-3 py-2 text-ink break-all select-all">${escapeHtml(state.user.uid)}</code>
+                  <button
+                    type="button"
+                    id="btn-copy-uid"
+                    class="px-3 py-2 rounded-lg bg-ink text-ivory text-xs whitespace-nowrap hover:bg-charcoal transition-colors"
+                  >
+                    Salin
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  id="btn-unauthorized-logout"
+                  class="px-6 py-2.5 rounded-full border border-hairline text-xs uppercase tracking-[0.12em] text-ink hover:bg-subtle transition-colors"
+                >
+                  Keluar
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-copy-uid')?.addEventListener('click', () => {
+          if (copyToClipboard(state.user.uid)) {
+            showToast('UID berhasil disalin.', 'success');
+          }
+        });
+        document.getElementById('btn-unauthorized-logout')?.addEventListener('click', async () => {
+          await signOut(auth);
+          showToast('Sesi ditutup.', 'info');
+        });
+        return;
+      }
+
+      // 5. Terautentikasi & Verified Admin -> Studio Dashboard
+      state.admin.view = subView || 'list';
+      if (state.admin.view === 'editor' && editId) {
+        state.admin.editingId = editId;
+      } else if (state.admin.view === 'editor' && !editId) {
+        state.admin.editingId = null;
+      }
+
+      if (!state.adminLoaded && !state.adminLoading) {
+        await fetchAdminWritings(true);
+      }
+
+      const totalCount = state.adminWritings.length;
+      const publishedCount = state.adminWritings.filter((w) => w.status === 'published').length;
+      const draftCount = state.adminWritings.filter((w) => w.status !== 'published').length;
+      const featuredCount = state.adminWritings.filter((w) => w.featured === true).length;
+
+      let studioBodyHtml = '';
+      if (state.admin.view === 'editor') {
+        studioBodyHtml = buildAdminEditorHtml();
+      } else if (state.admin.view === 'profile') {
+        if (!state.profileLoaded) await fetchAuthorProfile();
+        studioBodyHtml = buildAdminProfileHtml();
+      } else {
+        studioBodyHtml = buildAdminListHtml({ totalCount, publishedCount, draftCount, featuredCount });
+      }
+
+      container.innerHTML = `
+        <div class="view-enter max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+          <!-- Studio Top Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-7 border-b border-hairline mb-8">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-1">Ruang Redaksi</p>
+              <h1 class="font-display text-3xl sm:text-4xl text-ink font-normal">Kelola Aksara Jiwa</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <a
+                href="#/admin"
+                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                  state.admin.view === 'list' ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
+                }"
+              >
+                Daftar Tulisan
+              </a>
+              <a
+                href="#/admin/tulis"
+                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                  state.admin.view === 'editor' && !state.admin.editingId ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
+                }"
+              >
+                + Tambah Tulisan
+              </a>
+              <a
+                href="#/admin/profil"
+                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                  state.admin.view === 'profile' ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
+                }"
+              >
+                Profil Penulis
+              </a>
+              <button
+                type="button"
+                id="btn-admin-logout"
+                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border border-hairline text-crimson hover:bg-crimson/5 transition-colors ml-auto sm:ml-2"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Studio Content -->
+          <div id="admin-studio-body">${studioBodyHtml}</div>
+        </div>
+      `;
+
+      document.getElementById('btn-admin-logout')?.addEventListener('click', async () => {
+        const ok = await openConfirmModal({
+          title: 'Keluar dari Ruang Redaksi?',
+          message: 'Pastikan seluruh perubahan pada tulisan Anda telah disimpan sebelum keluar.',
+          confirmLabel: 'Keluar',
+          dangerous: false,
+        });
+        if (!ok) return;
+        await signOut(auth);
+        state.adminWritings = [];
+        state.adminLoaded = false;
+        showToast('Anda telah keluar dari Ruang Redaksi.', 'info');
+        window.location.hash = '#/';
+      });
+
+      if (state.admin.view === 'editor') {
+        bindAdminEditorEvents();
+      } else if (state.admin.view === 'profile') {
+        bindAdminProfileEvents();
+      } else {
+        bindAdminListEvents();
+      }
+    }
+
+    function buildAdminListHtml({ totalCount, publishedCount, draftCount, featuredCount }) {
+      const errorBanner = state.adminError
+        ? `<div class="mb-6">${renderErrorState(state.adminError, 'retryFetchAdmin')}</div>`
+        : '';
+
+      return `
+        ${errorBanner}
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-faint mb-2">Total Tulisan</p>
+            <p class="font-display text-4xl text-ink tabular-nums">${totalCount}</p>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-sage mb-2">Dipublikasikan</p>
+            <p class="font-display text-4xl text-ink tabular-nums">${publishedCount}</p>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-umber mb-2">Draft</p>
+            <p class="font-display text-4xl text-ink tabular-nums">${draftCount}</p>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-faint mb-2">Unggulan</p>
+            <p class="font-display text-4xl text-ink tabular-nums">${featuredCount}</p>
+          </div>
+        </div>
+
+        <!-- Admin Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1" id="admin-filter-tabs">
+            ${[
+              { key: 'all', label: 'Semua' },
+              { key: 'published', label: 'Published' },
+              { key: 'draft', label: 'Draft' },
+              { key: 'featured', label: 'Unggulan' },
+            ]
+              .map(
+                (t) => `
+              <button
+                type="button"
+                data-filter="${t.key}"
+                class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
+                  state.admin.filter === t.key
+                    ? 'bg-linen text-ink border-beige font-medium'
+                    : 'bg-transparent text-muted border-hairline hover:text-ink'
+                }"
+              >
+                ${t.label}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input
+              id="admin-search-input"
+              type="search"
+              value="${escapeHtml(state.admin.search)}"
+              placeholder="Cari judul tulisan..."
+              class="w-full sm:w-64 px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+            />
+          </div>
+        </div>
+
+        <!-- Writings Table / Cards -->
+        <div id="admin-writings-table-slot"></div>
+      `;
+    }
+
+    function paintAdminTable() {
+      const slot = document.getElementById('admin-writings-table-slot');
+      if (!slot) return;
+
+      if (state.adminLoading) {
+        slot.innerHTML = renderSkeletonCards(3);
+        return;
+      }
+
+      const q = state.admin.search.trim().toLowerCase();
+      const filtered = state.adminWritings.filter((w) => {
+        if (state.admin.filter === 'published' && w.status !== 'published') return false;
+        if (state.admin.filter === 'draft' && w.status === 'published') return false;
+        if (state.admin.filter === 'featured' && !w.featured) return false;
+        if (q && !`${w.title || ''} ${w.category || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (state.adminWritings.length === 0) {
+        slot.innerHTML = `
+          <div class="py-20 px-6 text-center rounded-2xl border border-dashed border-hairline bg-surface/60 space-y-5">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl text-ink mb-2">Arsip masih kosong.</p>
+              <p class="font-serif italic text-muted">Barangkali, halaman pertama sedang menunggu untuk dituliskan.</p>
+            </div>
+            <a
+              href="#/admin/tulis"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
+            >
+              + Tulis Aksara Pertama
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        slot.innerHTML = `
+          <div class="py-14 px-6 text-center rounded-2xl border border-dashed border-hairline bg-surface/50">
+            <p class="text-sm text-muted">Tidak ada tulisan yang sesuai filter saat ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      slot.innerHTML = `
+        <div class="space-y-3">
+          ${filtered
+            .map((w) => {
+              const isPub = w.status === 'published';
+              const dateLabel = formatDateId(isPub ? w.publishedAt || w.createdAt : w.updatedAt || w.createdAt);
+              return `
+                <div class="bg-surface border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-beige transition-colors">
+                  <div class="min-w-0 flex-1 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.1em]">
+                      <span class="px-2.5 py-0.5 rounded-full font-medium ${
+                        isPub ? 'bg-sage/10 text-sage' : 'bg-linen text-umber'
+                      }">
+                        ${isPub ? 'Published' : 'Draft'}
+                      </span>
+                      <span class="text-faint">${escapeHtml(w.category || 'Catatan')}</span>
+                      <span class="text-faint">·</span>
+                      <span class="text-faint normal-case tracking-normal">${escapeHtml(dateLabel)}</span>
+                      <span class="text-faint">·</span>
+                      <span class="text-faint normal-case tracking-normal">${w.readingTime || computeReadingTime(w.content)} mnt</span>
+                    </div>
+                    <h3 class="font-display text-2xl text-ink leading-snug break-words">
+                      ${escapeHtml(w.title || '(Tanpa Judul)')}
+                    </h3>
+                    <p class="text-xs text-faint truncate">/tulisan/${escapeHtml(w.slug || '')}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline/70">
+                    <!-- Toggle Unggulan -->
+                    <button
+                      type="button"
+                      data-admin-action="featured"
+                      data-id="${escapeHtml(w.id)}"
+                      title="${w.featured ? 'Hapus dari Pilihan Editor' : 'Tandai sebagai Unggulan'}"
+                      class="px-3 py-2 rounded-full border text-xs transition-colors inline-flex items-center gap-1.5 ${
+                        w.featured
+                          ? 'border-umber bg-linen text-ink font-medium'
+                          : 'border-hairline text-faint hover:text-ink hover:bg-subtle'
+                      }"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${w.featured ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                      <span>${w.featured ? 'Unggulan' : 'Tandai'}</span>
+                    </button>
+
+                    <!-- Baca / Pratinjau -->
+                    <a
+                      href="#/tulisan/${encodeURIComponent(w.slug)}"
+                      class="px-3 py-2 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
+                    >
+                      ${isPub ? 'Baca' : 'Pratinjau'}
+                    </a>
+
+                    <!-- Edit -->
+                    <a
+                      href="#/admin/edit/${encodeURIComponent(w.id)}"
+                      class="px-3.5 py-2 rounded-full border border-hairline text-xs text-ink hover:bg-subtle transition-colors"
+                    >
+                      Edit
+                    </a>
+
+                    <!-- Toggle Publish / Draft -->
+                    <button
+                      type="button"
+                      data-admin-action="toggle-status"
+                      data-id="${escapeHtml(w.id)}"
+                      class="px-3.5 py-2 rounded-full border text-xs transition-colors ${
+                        isPub
+                          ? 'border-hairline text-umber hover:bg-linen'
+                          : 'border-ink bg-ink text-ivory hover:bg-charcoal'
+                      }"
+                    >
+                      ${isPub ? 'Jadikan Draft' : 'Publikasikan'}
+                    </button>
+
+                    <!-- Delete -->
+                    <button
+                      type="button"
+                      data-admin-action="delete"
+                      data-id="${escapeHtml(w.id)}"
+                      class="px-3 py-2 rounded-full border border-hairline text-xs text-crimson hover:bg-crimson/5 hover:border-crimson/35 transition-colors"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
+
+    function bindAdminListEvents() {
+      paintAdminTable();
+      bindRetryActions();
+
+      document.getElementById('admin-filter-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        state.admin.filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#admin-filter-tabs button[data-filter]').forEach((b) => {
+          const active = b.getAttribute('data-filter') === state.admin.filter;
+          b.className = `whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
+            active
+              ? 'bg-linen text-ink border-beige font-medium'
+              : 'bg-transparent text-muted border-hairline hover:text-ink'
+          }`;
+        });
+        paintAdminTable();
+      });
+
+      document.getElementById('admin-search-input')?.addEventListener('input', (e) => {
+        state.admin.search = e.target.value;
+        paintAdminTable();
+      });
+
+      document.getElementById('admin-writings-table-slot')?.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-admin-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-admin-action');
+        const id = btn.getAttribute('data-id');
+        const target = state.adminWritings.find((w) => w.id === id);
+        if (!target) return;
+
+        if (action === 'delete') {
+          const ok = await openConfirmModal({
+            title: 'Hapus Tulisan?',
+            message: `Tulisan "${target.title}" akan dihapus secara permanen dari Firestore dan tidak dapat dikembalikan.`,
+            confirmLabel: 'Hapus Permanen',
+            dangerous: true,
+          });
+          if (!ok) return;
+          btn.disabled = true;
+          try {
+            await deleteWritingById(id);
+            await refreshAllWritings();
+            showToast('Tulisan berhasil dihapus.', 'success');
+            renderAdmin('list');
+          } catch (err) {
+            btn.disabled = false;
+            showToast(mapFirebaseError(err), 'error');
+          }
+        } else if (action === 'toggle-status') {
+          const nextStatus = target.status === 'published' ? 'draft' : 'published';
+          btn.disabled = true;
+          try {
+            const updatePayload = {
+              status: nextStatus,
+              updatedAt: serverTimestamp(),
+            };
+            if (nextStatus === 'published' && !target.publishedAt) {
+              updatePayload.publishedAt = Timestamp.now();
+            }
+            await updateDoc(doc(db, WRITINGS_COLLECTION, id), updatePayload);
+            await refreshAllWritings();
+            showToast(
+              nextStatus === 'published' ? 'Tulisan diterbitkan ke publik.' : 'Tulisan dipindahkan ke draft.',
+              'success'
+            );
+            renderAdmin('list');
+          } catch (err) {
+            btn.disabled = false;
+            showToast(mapFirebaseError(err), 'error');
+          }
+        } else if (action === 'featured') {
+          btn.disabled = true;
+          try {
+            await updateDoc(doc(db, WRITINGS_COLLECTION, id), {
+              featured: !target.featured,
+              updatedAt: serverTimestamp(),
+            });
+            await refreshAllWritings();
+            showToast(
+              !target.featured ? 'Ditandai sebagai Pilihan Editor.' : 'Dihapus dari Pilihan Editor.',
+              'success'
+            );
+            renderAdmin('list');
+          } catch (err) {
+            btn.disabled = false;
+            showToast(mapFirebaseError(err), 'error');
+          }
+        }
+      });
+    }
+
+    function buildAdminEditorHtml() {
+      const existing = state.admin.editingId
+        ? state.adminWritings.find((w) => w.id === state.admin.editingId)
+        : null;
+
+      if (state.admin.editingId && !existing) {
+        return `
+          <div class="py-16 text-center rounded-2xl border border-hairline bg-surface space-y-4">
+            <p class="font-display text-2xl text-ink">Tulisan tidak ditemukan.</p>
+            <a href="#/admin" class="inline-block px-5 py-2.5 rounded-full border border-hairline text-xs uppercase tracking-[0.1em] text-ink hover:bg-subtle">
+              Kembali ke Daftar
+            </a>
+          </div>
+        `;
+      }
+
+      const data = {
+        title: existing?.title || '',
+        subtitle: existing?.subtitle || '',
+        slug: existing?.slug || '',
+        category: existing?.category || 'Refleksi',
+        content: existing?.content || '',
+        coverImage: existing?.coverImage || '',
+        status: existing?.status || 'draft',
+        featured: Boolean(existing?.featured),
+        publishDate: toDateInputValue(existing?.publishedAt || existing?.createdAt || Date.now()),
+      };
+      state.admin.slugManuallyEdited = Boolean(existing?.slug);
+      state.admin.previewMode = false;
+
+      return `
+        <form id="writing-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" novalidate>
+          <!-- Primary Writing Column -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-9 space-y-5 shadow-[0_12px_32px_-24px_rgba(28,27,25,0.12)]">
+              <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4">
+                <span class="text-xs uppercase tracking-[0.14em] text-umber font-medium">
+                  ${existing ? 'Menyunting Tulisan' : 'Naskah Baru'}
+                </span>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="btn-editor-preview-toggle"
+                    class="px-3.5 py-1.5 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
+                  >
+                    Pratinjau
+                  </button>
+                </div>
+              </div>
+
+              <!-- Editor Mode -->
+              <div id="editor-write-pane" class="space-y-5">
+                <input
+                  id="ed-title"
+                  type="text"
+                  maxlength="200"
+                  value="${escapeHtml(data.title)}"
+                  placeholder="Judul tulisan..."
+                  class="w-full font-display text-3xl sm:text-4xl text-ink placeholder:text-faint/70 bg-transparent focus:outline-none leading-tight"
+                />
+
+                <input
+                  id="ed-subtitle"
+                  type="text"
+                  maxlength="500"
+                  value="${escapeHtml(data.subtitle)}"
+                  placeholder="Subjudul atau kutipan pembuka (opsional)..."
+                  class="w-full font-serif italic text-lg text-muted placeholder:text-faint/80 bg-transparent focus:outline-none border-b border-hairline pb-4"
+                />
+
+                <!-- Formatting Toolbar -->
+                <div
+                  id="rich-toolbar"
+                  class="sticky top-16 sm:top-20 z-20 -mx-2 px-2 py-2 rounded-xl bg-ivory/95 backdrop-blur-sm border border-hairline flex flex-wrap items-center gap-1"
+                  role="toolbar"
+                  aria-label="Alat format tulisan"
+                >
+                  <button type="button" data-cmd="undo" title="Urungkan (Undo)" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                  </button>
+                  <button type="button" data-cmd="redo" title="Ulangi (Redo)" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+                  </button>
+
+                  <span class="w-px h-5 bg-hairline mx-1" aria-hidden="true"></span>
+
+                  <button type="button" data-cmd="formatBlock" data-value="P" title="Paragraf" class="editor-btn font-sans text-xs font-medium">P</button>
+                  <button type="button" data-cmd="formatBlock" data-value="H2" title="Heading 2" class="editor-btn font-display text-base font-semibold">H2</button>
+                  <button type="button" data-cmd="formatBlock" data-value="H3" title="Heading 3" class="editor-btn font-display text-sm font-semibold">H3</button>
+
+                  <span class="w-px h-5 bg-hairline mx-1" aria-hidden="true"></span>
+
+                  <button type="button" data-cmd="bold" title="Tebal (Bold)" class="editor-btn font-semibold">B</button>
+                  <button type="button" data-cmd="italic" title="Miring (Italic)" class="editor-btn font-serif italic text-base">I</button>
+
+                  <span class="w-px h-5 bg-hairline mx-1" aria-hidden="true"></span>
+
+                  <button type="button" data-cmd="formatBlock" data-value="BLOCKQUOTE" title="Kutipan (Blockquote)" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5"/><path d="M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5"/></svg>
+                  </button>
+                  <button type="button" data-cmd="insertUnorderedList" title="Daftar Berbutir" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+                  </button>
+                  <button type="button" data-cmd="insertOrderedList" title="Daftar Bernomor" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+                  </button>
+                  <button type="button" data-cmd="insertLink" title="Sisipkan Tautan" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </button>
+                  <button type="button" data-cmd="insertHorizontalRule" title="Garis Pemisah" class="editor-btn">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h16"/></svg>
+                  </button>
+                </div>
+
+                <!-- ContentEditable Prose Canvas -->
+                <div
+                  id="rich-editor"
+                  contenteditable="true"
+                  data-placeholder="Mulai menuliskan aksara Anda di sini..."
+                  class="prose-editorial pt-2 px-1"
+                >${sanitizeHtml(data.content)}</div>
+
+                <!-- Word & Reading Time Counter -->
+                <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs text-faint">
+                  <span id="ed-word-count">0 kata</span>
+                  <span id="ed-read-time">1 menit membaca</span>
+                </div>
+              </div>
+
+              <!-- Live Preview Pane -->
+              <div id="editor-preview-pane" class="hidden space-y-6 py-4"></div>
+            </div>
+          </div>
+
+          <!-- Metadata & Publishing Sidebar -->
+          <aside class="lg:col-span-4 space-y-5">
+            <div class="bg-surface border border-hairline rounded-2xl p-6 space-y-5">
+              <h2 class="text-xs uppercase tracking-[0.14em] text-umber font-medium border-b border-hairline pb-3">
+                Pengaturan Tulisan
+              </h2>
+
+              <!-- Category -->
+              <div class="space-y-1.5">
+                <label for="ed-category" class="block text-xs uppercase tracking-[0.06em] text-muted">Kategori</label>
+                <select
+                  id="ed-category"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink focus:outline-none focus:border-umber"
+                >
+                  ${CATEGORIES.map(
+                    (c) => `<option value="${escapeHtml(c)}" ${data.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
+                  ).join('')}
+                </select>
+              </div>
+
+              <!-- Slug -->
+              <div class="space-y-1.5">
+                <label for="ed-slug" class="block text-xs uppercase tracking-[0.06em] text-muted">Slug URL</label>
+                <input
+                  id="ed-slug"
+                  type="text"
+                  value="${escapeHtml(data.slug)}"
+                  placeholder="otomatis-dari-judul"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-xs text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+                />
+              </div>
+
+              <!-- Publish Date -->
+              <div class="space-y-1.5">
+                <label for="ed-publish-date" class="block text-xs uppercase tracking-[0.06em] text-muted">Tanggal Publikasi</label>
+                <input
+                  id="ed-publish-date"
+                  type="date"
+                  value="${escapeHtml(data.publishDate)}"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink focus:outline-none focus:border-umber"
+                />
+              </div>
+
+              <!-- Featured Toggle -->
+              <div class="flex items-center justify-between gap-3 py-2 border-t border-b border-hairline/70">
+                <div>
+                  <p class="text-sm text-ink">Tulisan Unggulan</p>
+                  <p class="text-[11px] text-faint">Tampilkan pada Pilihan Editor</p>
+                </div>
+                <button
+                  type="button"
+                  id="ed-featured-toggle"
+                  role="switch"
+                  aria-checked="${data.featured ? 'true' : 'false'}"
+                  data-checked="${data.featured ? 'true' : 'false'}"
+                  class="toggle-switch"
+                  aria-label="Tandai sebagai tulisan unggulan"
+                ></button>
+              </div>
+
+              <!-- Status Indicator -->
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted">Status saat ini</span>
+                <span id="ed-status-badge" class="px-2.5 py-1 rounded-full font-medium ${
+                  data.status === 'published' ? 'bg-sage/10 text-sage' : 'bg-linen text-umber'
+                }">
+                  ${data.status === 'published' ? 'Published' : 'Draft'}
+                </span>
+              </div>
+
+              <!-- Cover Image (Optional URL or Firebase Storage) -->
+              <div class="space-y-2 pt-2 border-t border-hairline/70">
+                <label for="ed-cover" class="block text-xs uppercase tracking-[0.06em] text-muted">Gambar Sampul (Opsional)</label>
+                <input
+                  id="ed-cover"
+                  type="url"
+                  value="${escapeHtml(data.coverImage)}"
+                  placeholder="https://... (URL gambar)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-xs text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+                />
+                <div class="flex items-center gap-2">
+                  <label class="cursor-pointer flex-1 text-center px-3 py-2 rounded-xl border border-dashed border-hairline hover:border-umber bg-ivory/50 text-xs text-muted hover:text-ink transition-colors">
+                    <span id="ed-upload-label">Unggah ke Firebase Storage</span>
+                    <input id="ed-cover-file" type="file" accept="image/*" class="sr-only" />
+                  </label>
+                  <button
+                    type="button"
+                    id="btn-clear-cover"
+                    class="px-3 py-2 rounded-xl border border-hairline text-xs text-faint hover:text-crimson transition-colors ${data.coverImage ? '' : 'hidden'}"
+                  >
+                    Hapus
+                  </button>
+                </div>
+                <div id="ed-cover-preview-wrap" class="rounded-xl overflow-hidden border border-hairline bg-subtle aspect-[16/10] ${data.coverImage ? '' : 'hidden'}">
+                  <img
+                    id="ed-cover-preview-img"
+                    src="${escapeHtml(sanitizeUrl(data.coverImage, false))}"
+                    alt="Pratinjau gambar sampul"
+                    onerror="this.style.opacity='0.2'"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5">
+              <button
+                type="button"
+                id="btn-save-publish"
+                class="w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+              >
+                ${existing && existing.status === 'published' ? 'Simpan & Perbarui Publikasi' : 'Publikasikan'}
+              </button>
+              <button
+                type="button"
+                id="btn-save-draft"
+                class="w-full py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:bg-subtle transition-colors disabled:opacity-60"
+              >
+                ${existing && existing.status === 'published' ? 'Ubah ke Draft & Simpan' : 'Simpan sebagai Draft'}
+              </button>
+              <a
+                href="#/admin"
+                class="block w-full py-2.5 text-center text-xs text-faint hover:text-ink transition-colors"
+              >
+                Batalkan &amp; Kembali
+              </a>
+            </div>
+          </aside>
+        </form>
+      `;
+    }
+
+    function bindAdminEditorEvents() {
+      const titleInput = document.getElementById('ed-title');
+      const subtitleInput = document.getElementById('ed-subtitle');
+      const slugInput = document.getElementById('ed-slug');
+      const categorySelect = document.getElementById('ed-category');
+      const dateInput = document.getElementById('ed-publish-date');
+      const coverInput = document.getElementById('ed-cover');
+      const coverFileInput = document.getElementById('ed-cover-file');
+      const clearCoverBtn = document.getElementById('btn-clear-cover');
+      const coverPreviewWrap = document.getElementById('ed-cover-preview-wrap');
+      const coverPreviewImg = document.getElementById('ed-cover-preview-img');
+      const featuredToggle = document.getElementById('ed-featured-toggle');
+      const editorEl = document.getElementById('rich-editor');
+      const toolbar = document.getElementById('rich-toolbar');
+      const wordCountEl = document.getElementById('ed-word-count');
+      const readTimeEl = document.getElementById('ed-read-time');
+      const previewBtn = document.getElementById('btn-editor-preview-toggle');
+      const writePane = document.getElementById('editor-write-pane');
+      const previewPane = document.getElementById('editor-preview-pane');
+      const publishBtn = document.getElementById('btn-save-publish');
+      const draftBtn = document.getElementById('btn-save-draft');
+
+      if (!editorEl) return;
+
+      try {
+        document.execCommand('defaultParagraphSeparator', false, 'p');
+      } catch {
+        // Browser fallback aman
+      }
+
+      const updateCounters = () => {
+        const words = countWords(editorEl.innerHTML);
+        const mins = Math.max(1, Math.ceil(words / 200));
+        if (wordCountEl) wordCountEl.textContent = `${words} kata`;
+        if (readTimeEl) readTimeEl.textContent = `${mins} menit membaca`;
+      };
+      updateCounters();
+
+      // Auto-sync slug dari judul jika belum diedit manual
+      titleInput?.addEventListener('input', () => {
+        if (!state.admin.slugManuallyEdited && slugInput) {
+          slugInput.value = slugify(titleInput.value);
+        }
+      });
+      slugInput?.addEventListener('input', () => {
+        state.admin.slugManuallyEdited = true;
+      });
+      slugInput?.addEventListener('blur', () => {
+        if (slugInput.value.trim()) {
+          slugInput.value = slugify(slugInput.value);
+        } else if (titleInput?.value.trim()) {
+          slugInput.value = slugify(titleInput.value);
+        }
+      });
+
+      // Toggle featured
+      featuredToggle?.addEventListener('click', () => {
+        const next = featuredToggle.getAttribute('data-checked') !== 'true';
+        featuredToggle.setAttribute('data-checked', String(next));
+        featuredToggle.setAttribute('aria-checked', String(next));
+      });
+
+      // Cover image URL preview
+      const refreshCoverPreview = () => {
+        const url = sanitizeUrl(coverInput.value, false);
+        if (url) {
+          coverPreviewImg.style.opacity = '1';
+          coverPreviewImg.src = url;
+          coverPreviewWrap.classList.remove('hidden');
+          clearCoverBtn.classList.remove('hidden');
+        } else {
+          coverPreviewWrap.classList.add('hidden');
+          clearCoverBtn.classList.add('hidden');
+        }
+      };
+      coverInput?.addEventListener('input', refreshCoverPreview);
+      clearCoverBtn?.addEventListener('click', () => {
+        coverInput.value = '';
+        refreshCoverPreview();
+      });
+
+      // Optional Firebase Storage upload
+      coverFileInput?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const label = document.getElementById('ed-upload-label');
+        label.textContent = 'Mengunggah...';
+        coverFileInput.disabled = true;
+        try {
+          const url = await uploadCoverToStorage(file);
+          coverInput.value = url;
+          refreshCoverPreview();
+          showToast('Gambar sampul berhasil diunggah.', 'success');
+        } catch (err) {
+          showToast(mapFirebaseError(err), 'error');
+        } finally {
+          label.textContent = 'Unggah ke Firebase Storage';
+          coverFileInput.disabled = false;
+          coverFileInput.value = '';
+        }
+      });
+
+      // Bersihkan paste agar tidak membawa styling asing atau XSS
+      editorEl.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const htmlData = e.clipboardData?.getData('text/html');
+        const textData = e.clipboardData?.getData('text/plain') || '';
+        if (htmlData) {
+          const cleaned = sanitizeHtml(htmlData);
+          document.execCommand('insertHTML', false, cleaned);
+        } else {
+          const paragraphs = textData
+            .split(/\r?\n\r?\n/)
+            .map((blk) => `<p>${escapeHtml(blk).replace(/\r?\n/g, '<br>')}</p>`)
+            .join('');
+          document.execCommand('insertHTML', false, paragraphs || escapeHtml(textData));
+        }
+        updateCounters();
+      });
+
+      editorEl.addEventListener('input', updateCounters);
+
+      // Update active state toolbar buttons
+      const syncToolbarState = () => {
+        if (!toolbar) return;
+        const block = (document.queryCommandValue('formatBlock') || '').toUpperCase().replace(/[<>]/g, '');
+        toolbar.querySelectorAll('button[data-cmd]').forEach((btn) => {
+          const cmd = btn.getAttribute('data-cmd');
+          const val = (btn.getAttribute('data-value') || '').toUpperCase();
+          let active = false;
+          try {
+            if (cmd === 'bold' || cmd === 'italic' || cmd === 'insertUnorderedList' || cmd === 'insertOrderedList') {
+              active = document.queryCommandState(cmd);
+            } else if (cmd === 'formatBlock') {
+              active = block === val;
+            }
+          } catch {
+            active = false;
+          }
+          btn.classList.toggle('is-active', active);
+        });
+      };
+
+      editorEl.addEventListener('keyup', syncToolbarState);
+      editorEl.addEventListener('mouseup', syncToolbarState);
+
+      const saveCurrentSelection = () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editorEl.contains(sel.anchorNode)) {
+          editorSelectionRange = sel.getRangeAt(0).cloneRange();
+        }
+      };
+
+      const restoreSelection = () => {
+        editorEl.focus();
+        if (editorSelectionRange) {
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(editorSelectionRange);
+        }
+      };
+
+      // Cegah hilangnya seleksi saat tombol toolbar ditekan
+      toolbar?.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) e.preventDefault();
+      });
+
+      toolbar?.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-cmd]');
+        if (!btn) return;
+        const cmd = btn.getAttribute('data-cmd');
+        const val = btn.getAttribute('data-value');
+
+        if (cmd === 'insertLink') {
+          saveCurrentSelection();
+          const url = await openLinkModal();
+          if (url) {
+            restoreSelection();
+            const sel = window.getSelection();
+            if (sel && sel.isCollapsed) {
+              document.execCommand(
+                'insertHTML',
+                false,
+                `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>`
+              );
+            } else {
+              document.execCommand('createLink', false, url);
+            }
+          } else {
+            restoreSelection();
+          }
+          updateCounters();
+          syncToolbarState();
+          return;
+        }
+
+        editorEl.focus();
+        if (cmd === 'formatBlock') {
+          const current = (document.queryCommandValue('formatBlock') || '').toUpperCase().replace(/[<>]/g, '');
+          const nextTag = current === val && val !== 'P' ? 'P' : val;
+          document.execCommand('formatBlock', false, `<${nextTag.toLowerCase()}>`);
+        } else {
+          document.execCommand(cmd, false, val || null);
+        }
+        updateCounters();
+        syncToolbarState();
+      });
+
+      // Live Preview Toggle
+      previewBtn?.addEventListener('click', () => {
+        state.admin.previewMode = !state.admin.previewMode;
+        if (state.admin.previewMode) {
+          const safeContent = sanitizeHtml(editorEl.innerHTML);
+          const dateVal = dateInput.value ? formatDateId(new Date(`${dateInput.value}T12:00:00`)) : '—';
+          const mins = computeReadingTime(safeContent);
+          previewPane.innerHTML = `
+            <div class="text-center pb-6 border-b border-hairline">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-3">${escapeHtml(categorySelect.value)}</p>
+              <h2 class="font-display text-4xl text-ink leading-tight mb-3">${escapeHtml(titleInput.value || '(Tanpa Judul)')}</h2>
+              ${subtitleInput.value ? `<p class="font-serif italic text-lg text-muted mb-4">${escapeHtml(subtitleInput.value)}</p>` : ''}
+              <p class="text-xs text-faint">${escapeHtml(dateVal)} · ${mins} menit membaca</p>
+            </div>
+            <div class="prose-editorial pt-4">${safeContent || '<p class="italic text-faint">Belum ada isi tulisan.</p>'}</div>
+          `;
+          writePane.classList.add('hidden');
+          previewPane.classList.remove('hidden');
+          previewBtn.textContent = 'Kembali Mengedit';
+        } else {
+          previewPane.classList.add('hidden');
+          writePane.classList.remove('hidden');
+          previewBtn.textContent = 'Pratinjau';
+        }
+      });
+
+      // Save handler (Draft or Published)
+      const handleSave = async (targetStatus) => {
+        if (state.admin.saving) return;
+
+        const title = titleInput.value.trim();
+        const subtitle = subtitleInput.value.trim();
+        const category = CATEGORIES.includes(categorySelect.value) ? categorySelect.value : 'Refleksi';
+        const sanitizedContent = sanitizeHtml(editorEl.innerHTML);
+        const rawText = stripHtml(sanitizedContent);
+        const coverRaw = coverInput.value.trim();
+        const coverImage = coverRaw ? sanitizeUrl(coverRaw, false) : '';
+
+        if (!title) {
+          showToast('Judul tulisan wajib diisi.', 'error');
+          titleInput.focus();
+          return;
+        }
+        if (coverRaw && !coverImage) {
+          showToast('URL gambar sampul harus diawali https:// atau http://.', 'error');
+          coverInput.focus();
+          return;
+        }
+        if (targetStatus === 'published' && !rawText) {
+          showToast('Isi tulisan belum dapat dipublikasikan karena masih kosong.', 'error');
+          editorEl.focus();
+          return;
+        }
+
+        const desiredSlug = slugInput.value.trim() || title;
+        const finalSlug = ensureUniqueSlug(desiredSlug, state.adminWritings, state.admin.editingId);
+        const featured = featuredToggle.getAttribute('data-checked') === 'true';
+        const readingTime = computeReadingTime(sanitizedContent);
+
+        let publishedAt = null;
+        if (dateInput.value) {
+          const parsedDate = new Date(`${dateInput.value}T12:00:00`);
+          if (!Number.isNaN(parsedDate.getTime())) {
+            publishedAt = Timestamp.fromDate(parsedDate);
+          }
+        }
+        if (targetStatus === 'published' && !publishedAt) {
+          publishedAt = Timestamp.now();
+        }
+
+        const payload = {
+          title,
+          subtitle,
+          slug: finalSlug,
+          category,
+          content: sanitizedContent,
+          coverImage,
+          status: targetStatus,
+          featured,
+          publishedAt,
+          readingTime,
+        };
+
+        state.admin.saving = true;
+        publishBtn.disabled = true;
+        draftBtn.disabled = true;
+        const activeBtn = targetStatus === 'published' ? publishBtn : draftBtn;
+        const originalText = activeBtn.textContent;
+        activeBtn.textContent = 'Menyimpan...';
+
+        try {
+          await saveWriting(payload, state.admin.editingId);
+          await refreshAllWritings();
+          showToast(
+            targetStatus === 'published'
+              ? 'Tulisan tersimpan dan dipublikasikan.'
+              : 'Tulisan tersimpan sebagai draft.',
+            'success'
+          );
+          window.location.hash = '#/admin';
+        } catch (err) {
+          showToast(mapFirebaseError(err), 'error');
+          publishBtn.disabled = false;
+          draftBtn.disabled = false;
+          activeBtn.textContent = originalText;
+        } finally {
+          state.admin.saving = false;
+        }
+      };
+
+      publishBtn?.addEventListener('click', () => handleSave('published'));
+      draftBtn?.addEventListener('click', () => handleSave('draft'));
+    }
+
+    function buildAdminProfileHtml() {
+      const p = state.authorProfile || {};
+      return `
+        <div class="max-w-2xl">
+          <form id="admin-profile-form" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-9 space-y-6">
+            <div class="space-y-1 border-b border-hairline pb-4">
+              <h2 class="font-display text-3xl text-ink">Profil Penulis</h2>
+              <p class="text-xs text-muted leading-relaxed">
+                Informasi ini bersifat opsional dan akan tampil pada halaman <strong>Tentang</strong>. Kosongkan jika Anda ingin membiarkan bagian profil tetap tenang tanpa biografi.
+              </p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="prof-name" class="block text-xs uppercase tracking-[0.06em] text-muted">Nama / Nama Pena</label>
+              <input
+                id="prof-name"
+                type="text"
+                maxlength="120"
+                value="${escapeHtml(p.name || '')}"
+                placeholder="Isi nama Anda atau biarkan kosong"
+                class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="prof-role" class="block text-xs uppercase tracking-[0.06em] text-muted">Peran / Keterangan Singkat (Opsional)</label>
+              <input
+                id="prof-role"
+                type="text"
+                maxlength="120"
+                value="${escapeHtml(p.role || '')}"
+                placeholder="Mis. Penulis & Penyimpan Catatan"
+                class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="prof-bio" class="block text-xs uppercase tracking-[0.06em] text-muted">Biografi Singkat</label>
+              <textarea
+                id="prof-bio"
+                rows="5"
+                maxlength="2000"
+                placeholder="Tuliskan cerita singkat tentang Anda jika diinginkan..."
+                class="w-full px-4 py-3 rounded-xl border border-hairline bg-ivory/60 font-serif text-base text-ink placeholder:text-faint focus:outline-none focus:border-umber leading-relaxed"
+              >${escapeHtml(p.bio || '')}</textarea>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="prof-note" class="block text-xs uppercase tracking-[0.06em] text-muted">Catatan Tambahan / Kontak (Opsional)</label>
+              <input
+                id="prof-note"
+                type="text"
+                maxlength="250"
+                value="${escapeHtml(p.note || '')}"
+                placeholder="Mis. emailkorespondensi@domain.com"
+                class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="submit"
+                id="btn-save-profile"
+                class="px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+              >
+                Simpan Profil
+              </button>
+              <a href="#/tentang" class="px-5 py-3 rounded-full border border-hairline text-xs uppercase tracking-[0.1em] text-muted hover:text-ink transition-colors">
+                Lihat Halaman Tentang
+              </a>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function bindAdminProfileEvents() {
+      document.getElementById('admin-profile-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-save-profile');
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+
+        const profileData = {
+          name: document.getElementById('prof-name').value.trim(),
+          role: document.getElementById('prof-role').value.trim(),
+          bio: document.getElementById('prof-bio').value.trim(),
+          note: document.getElementById('prof-note').value.trim(),
+          updatedAt: serverTimestamp(),
+        };
+
+        try {
+          await setDoc(doc(db, PROFILE_DOC_PATH[0], PROFILE_DOC_PATH[1]), profileData);
+          state.authorProfile = profileData;
+          showToast('Profil penulis berhasil disimpan.', 'success');
+        } catch (err) {
+          showToast(mapFirebaseError(err), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Simpan Profil';
+        }
+      });
+    }
+
+    /* =====================================================================
+     * 12. PENCARIAN GLOBAL & NAVIGASI
+     * ===================================================================== */
+
+    function bindRetryActions() {
+      document.querySelectorAll('button[data-action="retryFetchPublic"]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await fetchPublishedWritings(true);
+          renderCurrentRoute({ preserveScroll: true });
+        });
+      });
+      document.querySelectorAll('button[data-action="retryFetchAdmin"]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await fetchAdminWritings(true);
+          renderAdmin(state.admin.view, state.admin.editingId);
+        });
+      });
+      document.querySelectorAll('button[data-action="reloadApp"]').forEach((btn) => {
+        btn.addEventListener('click', () => window.location.reload());
+      });
+    }
+
+    function openSearchOverlay() {
+      const overlay = document.getElementById('search-overlay');
+      const input = document.getElementById('global-search-input');
+      overlay.classList.remove('hidden');
+      if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
+        fetchPublishedWritings(true).then(() => renderSearchResults(input.value));
+      }
+      renderSearchResults(input.value);
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeSearchOverlay() {
+      document.getElementById('search-overlay').classList.add('hidden');
+    }
+
+    function renderSearchResults(queryText) {
+      const slot = document.getElementById('global-search-results');
+      if (!slot) return;
+      const q = (queryText || '').trim().toLowerCase();
+
+      if (state.writingsLoading) {
+        slot.innerHTML = `<p class="text-sm text-faint text-center py-8">Memuat arsip...</p>`;
+        return;
+      }
+      if (state.publishedWritings.length === 0) {
+        slot.innerHTML = `<p class="text-sm text-faint text-center py-10 font-serif italic">Belum ada aksara yang dititipkan di sini.</p>`;
+        return;
+      }
+      if (!q) {
+        const recent = state.publishedWritings.slice(0, 5);
+        slot.innerHTML = `
+          <p class="text-[11px] uppercase tracking-[0.14em] text-faint px-3 pt-1 pb-2">Terbaru di Arsip</p>
+          <div class="space-y-1">
+            ${recent
+              .map(
+                (w) => `
+              <a href="#/tulisan/${encodeURIComponent(w.slug)}" class="search-result-link block px-3 py-3 rounded-xl hover:bg-subtle transition-colors">
+                <p class="font-display text-xl text-ink leading-snug">${escapeHtml(w.title)}</p>
+                <p class="text-xs text-faint mt-0.5">${escapeHtml(w.category)} · ${escapeHtml(formatDateId(w.publishedAt || w.createdAt))}</p>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const matches = state.publishedWritings.filter((w) => {
+        const text = `${w.title || ''} ${w.subtitle || ''} ${stripHtml(w.content)} ${w.category || ''}`.toLowerCase();
+        return text.includes(q);
+      });
+
+      if (matches.length === 0) {
+        slot.innerHTML = `<p class="text-sm text-muted text-center py-10">Tidak ditemukan tulisan untuk “${escapeHtml(queryText)}”.</p>`;
+        return;
+      }
+
+      slot.innerHTML = `
+        <div class="space-y-1">
+          ${matches
+            .slice(0, 8)
+            .map(
+              (w) => `
+            <a href="#/tulisan/${encodeURIComponent(w.slug)}" class="search-result-link block px-3 py-3 rounded-xl hover:bg-subtle transition-colors">
+              <p class="font-display text-xl text-ink leading-snug">${escapeHtml(w.title)}</p>
+              <p class="text-xs text-muted line-clamp-2 mt-1 font-serif">${escapeHtml(getExcerpt(w, 120))}</p>
+              <p class="text-[11px] text-faint mt-1.5 uppercase tracking-[0.1em]">${escapeHtml(w.category)}</p>
+            </a>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 13. CLIENT-SIDE HASH ROUTER (100% Kompatibel GitHub Pages)
+     * ===================================================================== */
+
+    function parseHash() {
+      const rawHash = window.location.hash.replace(/^#/, '') || '/';
+      const [pathPart, queryString] = rawHash.split('?');
+      const cleanPath = pathPart.startsWith('/') ? pathPart : `/${pathPart}`;
+      const segments = cleanPath.split('/').filter(Boolean);
+      const queryObj = {};
+      if (queryString) {
+        new URLSearchParams(queryString).forEach((val, key) => {
+          queryObj[key] = val;
+        });
+      }
+
+      if (segments.length === 0) {
+        return { name: 'home', param: null, query: queryObj };
+      }
+      if (segments[0] === 'arsip') {
+        return { name: 'archive', param: null, query: queryObj };
+      }
+      if (segments[0] === 'tentang') {
+        return { name: 'about', param: null, query: queryObj };
+      }
+      if (segments[0] === 'tulisan' && segments[1]) {
+        return { name: 'reader', param: decodeURIComponent(segments[1]), query: queryObj };
+      }
+      if (segments[0] === 'admin') {
+        if (segments[1] === 'tulis') return { name: 'admin', param: 'editor', editId: null, query: queryObj };
+        if (segments[1] === 'edit' && segments[2]) {
+          return { name: 'admin', param: 'editor', editId: decodeURIComponent(segments[2]), query: queryObj };
+        }
+        if (segments[1] === 'profil') return { name: 'admin', param: 'profile', query: queryObj };
+        return { name: 'admin', param: 'list', query: queryObj };
+      }
+      return { name: 'home', param: null, query: queryObj };
+    }
+
+    function updateActiveNav(routeName) {
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        const key = el.getAttribute('data-nav');
+        el.classList.toggle('active', key === routeName);
+        if (el.classList.contains('nav-link')) {
+          el.classList.toggle('text-ink', key === routeName);
+        }
+      });
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('btn-mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      menu?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    }
+
+    function renderCurrentRoute(options = {}) {
+      const route = parseHash();
+      state.currentRoute = route;
+      detachReadingProgress();
+      closeMobileMenu();
+      closeSearchOverlay();
+      updateActiveNav(route.name);
+
+      if (!options.preserveScroll) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      if (route.name === 'home') {
+        renderHome();
+      } else if (route.name === 'archive') {
+        renderArchive(route.query);
+      } else if (route.name === 'reader') {
+        renderReader(route.param);
+      } else if (route.name === 'about') {
+        renderAbout();
+      } else if (route.name === 'admin') {
+        renderAdmin(route.param, route.editId || null);
+      }
+    }
+
+    /* =====================================================================
+     * 14. INISIALISASI GLOBAL & EVENT LISTENERS
+     * ===================================================================== */
+
+    function bootstrap() {
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Mobile drawer
+      const mobileBtn = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      mobileBtn?.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        openIcon.classList.toggle('hidden', !isOpen);
+        closeIcon.classList.toggle('hidden', isOpen);
+      });
+
+      // Global Search triggers
+      document.getElementById('btn-open-search')?.addEventListener('click', openSearchOverlay);
+      document.getElementById('btn-open-search-mobile')?.addEventListener('click', openSearchOverlay);
+      document.getElementById('btn-close-search')?.addEventListener('click', closeSearchOverlay);
+
+      const searchOverlay = document.getElementById('search-overlay');
+      const globalSearchInput = document.getElementById('global-search-input');
+      searchOverlay?.addEventListener('click', (e) => {
+        if (e.target === searchOverlay) closeSearchOverlay();
+      });
+      globalSearchInput?.addEventListener('input', (e) => {
+        renderSearchResults(e.target.value);
+      });
+      globalSearchInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = globalSearchInput.value.trim();
+          closeSearchOverlay();
+          window.location.hash = q ? `#/arsip?q=${encodeURIComponent(q)}` : '#/arsip';
+        }
+      });
+      document.getElementById('global-search-results')?.addEventListener('click', (e) => {
+        if (e.target.closest('a.search-result-link')) {
+          closeSearchOverlay();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !searchOverlay.classList.contains('hidden')) {
+          closeSearchOverlay();
+        }
+      });
+
+      window.addEventListener('hashchange', () => renderCurrentRoute());
+
+      initFirebase();
+      renderCurrentRoute();
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
