@@ -2,8 +2,11 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AKSARA JIWA — Digital Literary Journal</title>
+  <meta name="author" content="Kadek Duwi Aditiya" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta
     name="description"
     content="Tentang hal-hal yang tak selalu mampu diucapkan. Jurnal sastra digital dan arsip tulisan personal untuk sastra, filsafat, refleksi kehidupan, esai, prosa, puisi, dan catatan perjalanan batin."
@@ -91,7 +94,66 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
       overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    /* Responsivitas sentuh yang halus di HP */
+    a, button, input, select, textarea, .toggle-switch {
+      touch-action: manipulation;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    body.overlay-scroll-lock {
+      overflow: hidden;
+    }
+
+    /* Mencegah auto-zoom Safari iOS saat fokus ke input */
+    @media (max-width: 767px) {
+      input[type="search"],
+      input[type="email"],
+      input[type="password"],
+      input[type="url"],
+      input[type="date"],
+      input[type="text"]:not(#ed-title):not(#ed-subtitle),
+      select,
+      textarea {
+        font-size: 16px;
+      }
+    }
+
+    /* Sembunyikan scrollbar pada deretan pill kategori horizontal */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Header sticky solid & halus saat scroll */
+    #app-header {
+      background-color: rgba(249, 247, 242, 0.94);
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    #app-header.is-scrolled {
+      background-color: rgba(249, 247, 242, 0.98);
+      border-bottom-color: rgba(228, 223, 213, 0.95);
+      box-shadow: 0 8px 26px -22px rgba(28, 27, 25, 0.22);
+    }
+
+    /* Safe-area untuk layar HP modern berponi */
+    .safe-footer {
+      padding-bottom: max(3.5rem, calc(2.5rem + env(safe-area-inset-bottom)));
+    }
+    .safe-toast-wrap {
+      bottom: max(1.25rem, calc(0.75rem + env(safe-area-inset-bottom)));
     }
 
     ::selection {
@@ -99,7 +161,7 @@
       color: #1C1B19;
     }
 
-    /* Subtle editorial scrollbars */
+    /* Scrollbar editorial minimalis */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -115,7 +177,7 @@
       background: #BFB6A4;
     }
 
-    /* Reading progress bar */
+    /* Indikator progres membaca berbasis GPU (scaleX) */
     #reading-progress-track {
       position: fixed;
       top: 0;
@@ -132,12 +194,15 @@
     }
     #reading-progress-bar {
       height: 100%;
-      width: 0%;
+      width: 100%;
       background-color: #7D7262;
-      transition: width 0.08s linear;
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+      transition: transform 0.08s linear;
     }
 
-    /* View fade-in animation */
+    /* Animasi transisi halaman */
     @keyframes editorialFade {
       from {
         opacity: 0;
@@ -149,7 +214,201 @@
       }
     }
     .view-enter {
-      animation: editorialFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: editorialFade 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+
+    /* Animasi masuk bertahap pada Hero */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes hairlineDraw {
+      from {
+        transform: scaleX(0);
+        opacity: 0.4;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+    .hero-seq-1 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+    .hero-seq-2 { animation: heroFadeUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .hero-seq-3 { animation: heroFadeUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .hero-seq-4 { animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+    .hero-hairline {
+      transform-origin: left center;
+      animation: hairlineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+
+    /* Animasi scroll-reveal halus untuk kartu & bagian halaman */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek sentuh lembut pada tombol & kartu */
+    .tap-press {
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+    .tap-press:active {
+      transform: scale(0.975);
+    }
+
+    /* Drawer navigasi mobile (khusus < 768px agar tidak mengalahkan md:hidden) */
+    #mobile-menu {
+      background-color: rgba(249, 247, 242, 0.98);
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      border-top-width: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        visibility 0s linear 0.34s;
+    }
+    @media (min-width: 768px) {
+      #mobile-menu {
+        display: none;
+      }
+    }
+    #mobile-menu.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      border-top-width: 1px;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        visibility 0s linear 0s;
+    }
+    #mobile-menu > .mobile-menu-inner {
+      overflow: hidden;
+    }
+    .mobile-nav-link {
+      transform: translateY(-6px);
+      opacity: 0;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        background-color 0.18s ease,
+        color 0.18s ease;
+    }
+    #mobile-menu.is-open .mobile-nav-link {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    #mobile-menu.is-open .mobile-nav-link:nth-of-type(2) { transition-delay: 40ms; }
+    #mobile-menu.is-open .mobile-nav-link:nth-of-type(3) { transition-delay: 80ms; }
+    #mobile-menu.is-open .mobile-nav-link:nth-of-type(4) { transition-delay: 120ms; }
+    #mobile-menu.is-open .mobile-nav-link:active {
+      transform: scale(0.985);
+    }
+    .mobile-nav-link.active {
+      background-color: #F2EFE9;
+      font-weight: 500;
+    }
+
+    /* Backdrop drawer mobile */
+    #mobile-menu-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+    }
+    #mobile-menu-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+
+    /* Animasi ikon hamburger ke silang (X) */
+    .menu-line {
+      position: absolute;
+      left: 0;
+      height: 1.5px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.18s ease,
+        width 0.24s ease;
+    }
+    .menu-line-1 { top: 2px; width: 18px; }
+    .menu-line-2 { top: 8px; width: 18px; }
+    .menu-line-3 { top: 14px; width: 13px; }
+    #btn-mobile-menu[aria-expanded="true"] .menu-line-1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+    #btn-mobile-menu[aria-expanded="true"] .menu-line-2 {
+      opacity: 0;
+      transform: scaleX(0.4);
+    }
+    #btn-mobile-menu[aria-expanded="true"] .menu-line-3 {
+      width: 18px;
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Transisi halus modal & pencarian global */
+    .overlay-modal {
+      opacity: 0;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-modal.is-open {
+      opacity: 1;
+    }
+    .overlay-modal .overlay-panel {
+      transform: translateY(14px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .overlay-modal.is-open .overlay-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Tombol Kembali ke Atas mengambang */
+    #btn-back-to-top {
+      bottom: max(1.25rem, calc(0.9rem + env(safe-area-inset-bottom)));
+      opacity: 0;
+      transform: translateY(12px) scale(0.92);
+      pointer-events: none;
+      transition:
+        opacity 0.28s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+    #btn-back-to-top.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #btn-back-to-top:active {
+      transform: scale(0.92);
     }
 
     /* Loading skeleton shimmer */
@@ -163,7 +422,7 @@
       animation: shimmer 1.6s ease-in-out infinite;
     }
 
-    /* Editorial underline link hover */
+    /* Garis bawah halus pada link navigasi desktop */
     .nav-link {
       position: relative;
     }
@@ -185,14 +444,15 @@
       transform-origin: left;
     }
 
-    /* Long-form Literary Typography */
+    /* Tipografi sastra panjang */
     .prose-editorial {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.15rem;
-      line-height: 1.92;
+      font-size: 1.125rem;
+      line-height: 1.9;
       color: #24221F;
       letter-spacing: 0.002em;
       word-break: break-word;
+      text-wrap: pretty;
     }
     @media (min-width: 768px) {
       .prose-editorial {
@@ -254,6 +514,7 @@
       text-decoration-color: #C7BEA9;
       text-underline-offset: 4px;
       text-decoration-thickness: 1px;
+      overflow-wrap: anywhere;
       transition: text-decoration-color 0.2s ease, color 0.2s ease;
     }
     .prose-editorial a:hover {
@@ -281,7 +542,7 @@
       color: #171614;
     }
 
-    /* Rich Text Editor area */
+    /* Area Rich Text Editor */
     #rich-editor {
       min-height: 360px;
       outline: none;
@@ -297,13 +558,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 36px;
-      height: 36px;
+      min-width: 40px;
+      height: 40px;
       padding: 0 0.5rem;
       border-radius: 0.5rem;
       color: #4D4942;
       font-size: 0.8125rem;
       transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    @media (min-width: 768px) {
+      .editor-btn {
+        min-width: 36px;
+        height: 36px;
+      }
     }
     .editor-btn:hover {
       background-color: #ECE7DD;
@@ -314,7 +581,7 @@
       color: #F9F7F2;
     }
 
-    /* Custom Apple-inspired Toggle Switch */
+    /* Toggle Switch ala Apple */
     .toggle-switch {
       position: relative;
       display: inline-flex;
@@ -345,7 +612,7 @@
       transform: translateX(20px);
     }
 
-    /* Toast slide animation */
+    /* Animasi notifikasi toast */
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(12px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -354,7 +621,7 @@
       animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Subtle line clamp utilities */
+    /* Utilitas line clamp */
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -367,22 +634,41 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    /* Hormati preferensi pengurangan animasi sistem */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll,
+      .hero-seq-1,
+      .hero-seq-2,
+      .hero-seq-3,
+      .hero-seq-4,
+      .hero-hairline {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
-<body class="bg-ivory text-ink min-h-screen flex flex-col selection:bg-linen selection:text-ink">
+<body class="bg-ivory text-ink min-h-screen min-h-[100dvh] flex flex-col selection:bg-linen selection:text-ink">
 
-  <!-- Reading Progress Indicator (Visible on Reading View) -->
+  <!-- Indikator Progres Membaca (Hanya tampil pada halaman membaca) -->
   <div id="reading-progress-track" aria-hidden="true">
     <div id="reading-progress-bar"></div>
   </div>
 
-  <!-- Primary Header / Navigation -->
+  <!-- Header & Navigasi Utama -->
   <header
     id="app-header"
-    class="sticky top-0 z-40 w-full border-b border-hairline/80 bg-ivory/90 backdrop-blur-md transition-colors"
+    class="sticky top-0 z-40 w-full border-b border-hairline/80 backdrop-blur-sm md:backdrop-blur-md"
   >
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Typographic Brand Logo -->
+      <!-- Logo Tipografi -->
       <a
         href="#/"
         class="group inline-flex flex-col leading-none focus:outline-none focus-visible:ring-1 focus-visible:ring-umber rounded-sm py-1"
@@ -393,7 +679,7 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation -->
+      <!-- Navigasi Desktop -->
       <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-[0.06em] uppercase text-muted" aria-label="Navigasi Utama">
         <a href="#/" data-nav="home" class="nav-link hover:text-ink transition-colors py-1">Beranda</a>
         <a href="#/arsip" data-nav="archive" class="nav-link hover:text-ink transition-colors py-1">Arsip Tulisan</a>
@@ -412,12 +698,12 @@
         </button>
       </nav>
 
-      <!-- Mobile Controls -->
+      <!-- Kontrol Mobile -->
       <div class="flex md:hidden items-center gap-1">
         <button
           type="button"
           id="btn-open-search-mobile"
-          class="p-3 rounded-full text-muted hover:text-ink hover:bg-subtle transition-colors"
+          class="p-3 rounded-full text-muted hover:text-ink hover:bg-subtle transition-colors tap-press"
           aria-label="Pencarian"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -428,52 +714,58 @@
         <button
           type="button"
           id="btn-mobile-menu"
-          class="p-3 -mr-2 rounded-full text-ink hover:bg-subtle transition-colors"
+          class="p-3 -mr-2 rounded-full text-ink hover:bg-subtle transition-colors tap-press"
           aria-label="Menu Navigasi"
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
-          <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M4 7h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 17h12"></path>
-          </svg>
-          <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M6 6l12 12"></path>
-            <path d="M18 6l-12 12"></path>
-          </svg>
+          <span class="relative block w-[18px] h-[18px]" aria-hidden="true">
+            <span class="menu-line menu-line-1"></span>
+            <span class="menu-line menu-line-2"></span>
+            <span class="menu-line menu-line-3"></span>
+          </span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Drawer Navigasi Mobile -->
     <div
       id="mobile-menu"
-      class="hidden md:hidden border-t border-hairline bg-ivory/95 backdrop-blur-md"
+      class="md:hidden border-hairline"
+      aria-hidden="true"
     >
-      <nav class="px-5 py-5 flex flex-col gap-1 text-sm tracking-[0.04em]" aria-label="Navigasi Mobile">
-        <a href="#/" data-nav="home" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Beranda</a>
-        <a href="#/arsip" data-nav="archive" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Arsip Tulisan</a>
-        <a href="#/tentang" data-nav="about" class="mobile-nav-link px-3 py-3 rounded-lg text-ink hover:bg-subtle transition-colors">Tentang</a>
-        <div class="my-2 border-t border-hairline"></div>
-        <a href="#/admin" class="mobile-nav-link px-3 py-3 rounded-lg text-muted hover:text-ink hover:bg-subtle transition-colors flex items-center justify-between">
-          <span>Ruang Redaksi</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18l6-6-6-6"></path>
-          </svg>
-        </a>
-      </nav>
+      <div class="mobile-menu-inner">
+        <nav class="px-5 py-4 pb-5 flex flex-col gap-1 text-sm tracking-[0.04em]" aria-label="Navigasi Mobile">
+          <a href="#/" data-nav="home" class="mobile-nav-link tap-press px-3.5 py-3.5 rounded-xl text-ink hover:bg-subtle">Beranda</a>
+          <a href="#/arsip" data-nav="archive" class="mobile-nav-link tap-press px-3.5 py-3.5 rounded-xl text-ink hover:bg-subtle">Arsip Tulisan</a>
+          <a href="#/tentang" data-nav="about" class="mobile-nav-link tap-press px-3.5 py-3.5 rounded-xl text-ink hover:bg-subtle">Tentang</a>
+          <div class="my-1.5 border-t border-hairline"></div>
+          <a href="#/admin" data-nav="admin" class="mobile-nav-link tap-press px-3.5 py-3.5 rounded-xl text-muted hover:text-ink hover:bg-subtle flex items-center justify-between">
+            <span>Ruang Redaksi</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <!-- Main View Mount Container -->
+  <!-- Backdrop Drawer Navigasi Mobile -->
+  <div
+    id="mobile-menu-backdrop"
+    class="fixed inset-0 z-30 bg-ink/25 backdrop-blur-[2px] md:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Wadah Halaman Dinamis -->
   <main id="main-content" class="flex-1 w-full" tabindex="-1">
-    <!-- Dynamic editorial views render here -->
+    <!-- Konten editorial dirender dinamis di sini -->
   </main>
 
-  <!-- Minimalist Editorial Footer -->
+  <!-- Footer Editorial Minimalis -->
   <footer id="app-footer" class="border-t border-hairline bg-ivory mt-20">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 sm:pt-16 safe-footer">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
         <div class="max-w-md space-y-3">
           <a href="#/" class="font-display text-2xl tracking-[0.22em] text-ink inline-block">
@@ -496,21 +788,21 @@
       </div>
 
       <div class="mt-12 pt-6 border-t border-hairline/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-faint">
-        <p>&copy; <span id="footer-year"></span> Aksara Jiwa. Seluruh tulisan dilindungi hak cipta penulis.</p>
+        <p>&copy; <span id="footer-year"></span> Aksara Jiwa &mdash; Kadek Duwi Aditiya. Seluruh tulisan dilindungi hak cipta penulis.</p>
         <p id="footer-connection-status" class="tracking-wide"></p>
       </div>
     </div>
   </footer>
 
-  <!-- Global Editorial Search Overlay Modal -->
+  <!-- Modal Pencarian Global -->
   <div
     id="search-overlay"
-    class="hidden fixed inset-0 z-50 bg-ink/35 backdrop-blur-[3px] flex items-start justify-center pt-16 sm:pt-24 px-4"
+    class="overlay-modal hidden fixed inset-0 z-50 bg-ink/35 backdrop-blur-[3px] flex items-start justify-center pt-14 sm:pt-24 px-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="search-overlay-label"
   >
-    <div class="w-full max-w-2xl bg-surface border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+    <div class="overlay-panel w-full max-w-2xl bg-surface border border-hairline rounded-2xl shadow-2xl overflow-hidden">
       <div class="flex items-center gap-3 px-5 py-4 border-b border-hairline">
         <svg class="w-5 h-5 text-faint flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="7"></circle>
@@ -536,7 +828,7 @@
           </svg>
         </button>
       </div>
-      <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-3 sm:p-4">
+      <div id="global-search-results" class="max-h-[60vh] overflow-y-auto overscroll-contain p-3 sm:p-4">
         <p class="text-sm text-faint text-center py-10 font-serif italic">
           Ketik kata kunci untuk menelusuri arsip aksara.
         </p>
@@ -548,15 +840,15 @@
     </div>
   </div>
 
-  <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+  <!-- Modal Konfirmasi Kustom (Pengganti confirm()) -->
   <div
     id="confirm-modal"
-    class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+    class="overlay-modal hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirm-modal-title"
   >
-    <div class="w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
+    <div class="overlay-panel w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
       <div class="space-y-2">
         <h3 id="confirm-modal-title" class="font-display text-2xl text-ink font-medium">Konfirmasi Tindakan</h3>
         <p id="confirm-modal-message" class="text-sm text-muted leading-relaxed"></p>
@@ -580,15 +872,15 @@
     </div>
   </div>
 
-  <!-- Custom Insert Link Modal (Replaces native prompt()) -->
+  <!-- Modal Sisipkan Tautan Kustom (Pengganti prompt()) -->
   <div
     id="link-modal"
-    class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+    class="overlay-modal hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="link-modal-title"
   >
-    <form id="link-modal-form" class="w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
+    <form id="link-modal-form" class="overlay-panel w-full max-w-md bg-surface border border-hairline rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5">
       <div class="space-y-1.5">
         <h3 id="link-modal-title" class="font-display text-2xl text-ink font-medium">Sisipkan Tautan</h3>
         <p class="text-xs text-muted">Masukkan alamat URL yang valid (diawali https:// atau http://).</p>
@@ -622,15 +914,28 @@
     </form>
   </div>
 
-  <!-- Toast Notification Stack (Replaces native alert()) -->
+  <!-- Tombol Kembali ke Atas Mengambang -->
+  <button
+    type="button"
+    id="btn-back-to-top"
+    class="fixed right-5 z-30 w-11 h-11 rounded-full bg-surface/95 border border-hairline text-ink shadow-md hover:bg-subtle flex items-center justify-center"
+    aria-label="Kembali ke atas"
+  >
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"></path>
+      <path d="M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Tumpukan Notifikasi Toast (Pengganti alert()) -->
   <div
     id="toast-container"
-    class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-auto sm:max-w-sm z-50 flex flex-col gap-2.5 pointer-events-none"
+    class="safe-toast-wrap fixed right-5 left-5 sm:left-auto sm:w-auto sm:max-w-sm z-50 flex flex-col gap-2.5 pointer-events-none"
     aria-live="polite"
     aria-atomic="true"
   ></div>
 
-  <!-- Main Application Script (ES Module + Firebase Modular SDK v11 via CDN) -->
+  <!-- Script Aplikasi Utama (ES Module + Firebase Modular SDK v11 via CDN) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
     import {
@@ -663,7 +968,6 @@
 
     /* =====================================================================
      * 1. KONFIGURASI FIREBASE & IDENTITAS ADMIN
-     *    Isi nilai di bawah ini dengan kredensial project Firebase Anda.
      *    JANGAN PERNAH menuliskan kata sandi admin di dalam file ini.
      * ===================================================================== */
     const firebaseConfig = {
@@ -675,12 +979,13 @@
       appId: "1:782053988694:web:c87f315037416627ad5ef7"
     };
 
-    // Isi dengan UID akun admin dari Firebase Console -> Authentication -> Users
+    // UID akun admin dari Firebase Console -> Authentication -> Users
     const ADMIN_UID = "JnEJ2pe8z0di9cpcCyxDexAN3pY2";
 
     // Identitas & kategori resmi AKSARA JIWA
     const SITE_NAME = 'AKSARA JIWA';
     const SITE_TAGLINE = 'Tentang hal-hal yang tak selalu mampu diucapkan.';
+    const AUTHOR_NAME = 'Kadek Duwi Aditiya';
     const CATEGORIES = ['Sastra', 'Puisi', 'Prosa', 'Filsafat', 'Refleksi', 'Esai', 'Catatan'];
     const CATEGORY_DESCRIPTIONS = {
       Sastra: 'Karya rekaan, bahasa estetis, dan renungan puitik.',
@@ -747,6 +1052,9 @@
 
     let readingScrollHandler = null;
     let editorSelectionRange = null;
+    let revealObserver = null;
+    let revealSafetyTimer = null;
+    const overlayTimers = new WeakMap();
 
     /* =====================================================================
      * 3. UTILITAS KEAMANAN, SANITASI & FORMAT
@@ -763,13 +1071,21 @@
         .replace(/'/g, '&#39;');
     }
 
-    /** Validasi URL hanya mengizinkan protokol aman http:, https:, atau mailto:. */
+    /** Validasi URL aman (bekerja baik di domain publik, localhost, file://, maupun iframe sandbox). */
     function sanitizeUrl(url, allowMailto = true) {
       if (!url || typeof url !== 'string') return '';
       const trimmed = url.trim();
       if (!trimmed) return '';
       try {
-        const parsed = new URL(trimmed, window.location.origin);
+        const hasScheme = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed);
+        let parsed = null;
+        if (hasScheme) {
+          parsed = new URL(trimmed);
+        } else if (window.location.origin && window.location.origin !== 'null') {
+          parsed = new URL(trimmed, window.location.origin);
+        } else {
+          return '';
+        }
         const allowed = allowMailto ? ['http:', 'https:', 'mailto:'] : ['http:', 'https:'];
         if (!allowed.includes(parsed.protocol)) return '';
         return parsed.href;
@@ -778,10 +1094,7 @@
       }
     }
 
-    /**
-     * Sanitasi HTML berbasis allowlist dengan DOMParser.
-     * Menjaga tag format sastra & membuang semua script, event handler, style, iframe, dll.
-     */
+    /** Sanitasi HTML berbasis allowlist dengan DOMParser. */
     function sanitizeHtml(dirty) {
       if (!dirty || typeof dirty !== 'string') return '';
       const ALLOWED_TAGS = new Set([
@@ -804,15 +1117,12 @@
         }
 
         let tag = node.tagName.toUpperCase();
-        // Normalisasi heading besar menjadi H2 agar hierarki tipografi tetap elegan
         if (tag === 'H1') tag = 'H2';
 
         if (!ALLOWED_TAGS.has(tag)) {
-          // Buang elemen terlarang total beserta isinya jika berbahaya
           if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'TEXTAREA', 'BUTTON'].includes(tag)) {
             return null;
           }
-          // Unwrap elemen non-berbahaya namun tidak ada di allowlist
           const fragment = parsedDoc.createDocumentFragment();
           Array.from(node.childNodes).forEach((child) => {
             const cleaned = cleanNode(child);
@@ -821,7 +1131,6 @@
           return fragment;
         }
 
-        // Konversi DIV blok menjadi P untuk konsistensi paragraf sastra jika tidak berisi blok lain
         const hasBlockChild = Array.from(node.children || []).some((ch) =>
           ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'BLOCKQUOTE', 'HR'].includes(ch.tagName.toUpperCase())
         );
@@ -844,7 +1153,6 @@
           if (cleaned) cleanEl.appendChild(cleaned);
         });
 
-        // Buang anchor kosong tanpa href jika tidak ada teks
         if (outputTag === 'A' && !cleanEl.getAttribute('href')) {
           const fragment = parsedDoc.createDocumentFragment();
           while (cleanEl.firstChild) fragment.appendChild(cleanEl.firstChild);
@@ -863,12 +1171,12 @@
       return wrapper.innerHTML.trim();
     }
 
-    /** Hapus semua tag HTML untuk mendapatkan teks polos (pencarian, excerpt, reading time). */
+    /** Hapus semua tag HTML untuk teks polos (pencarian, ringkasan, waktu membaca). */
     function stripHtml(html) {
       if (!html) return '';
       const parser = new DOMParser();
-      const doc = parser.parseFromString(String(html), 'text/html');
-      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      const parsed = parser.parseFromString(String(html), 'text/html');
+      return (parsed.body.textContent || '').replace(/\s+/g, ' ').trim();
     }
 
     /** Konversi judul menjadi slug URL ramah GitHub Pages. */
@@ -899,12 +1207,12 @@
       return `${base}-${counter}`;
     }
 
-    /** Estimasi waktu membaca berdasarkan ~200 kata per menit. */
+    /** Estimasi waktu membaca (integer >= 1, ~200 kata per menit). */
     function computeReadingTime(html) {
       const text = stripHtml(html);
       if (!text) return 1;
       const words = text.split(/\s+/).filter(Boolean).length;
-      return Math.max(1, Math.ceil(words / 200));
+      return Math.max(1, Math.trunc(Math.ceil(words / 200)));
     }
 
     function countWords(html) {
@@ -922,7 +1230,7 @@
       return Number.isNaN(parsed) ? 0 : parsed;
     }
 
-    /** Format tanggal elegan Bahasa Indonesia (mis. 23 Desember 2026). */
+    /** Format tanggal Bahasa Indonesia (mis. 23 Desember 2026). */
     function formatDateId(val) {
       const ms = tsToMillis(val);
       if (!ms) return '—';
@@ -937,7 +1245,7 @@
       }
     }
 
-    /** Konversi Timestamp / Date ke string YYYY-MM-DD untuk input date. */
+    /** Konversi Timestamp / Date ke string YYYY-MM-DD untuk input tanggal. */
     function toDateInputValue(val) {
       const ms = tsToMillis(val) || Date.now();
       const d = new Date(ms);
@@ -979,6 +1287,7 @@
 
     /** Penanganan fallback gambar sampul jika URL gagal dimuat. */
     window.handleCoverImageError = (imgEl) => {
+      if (!imgEl) return;
       imgEl.onerror = null;
       const container = imgEl.closest('[data-cover-wrapper]');
       if (container) {
@@ -992,7 +1301,7 @@
       }
     };
 
-    /** Perbarui SEO & Open Graph meta tags secara dinamis di sisi klien. */
+    /** Perbarui SEO & Open Graph meta tags secara dinamis. */
     function updateMetaTags({ title, description, image, url }) {
       const finalTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Digital Literary Journal`;
       const finalDesc = description || `${SITE_TAGLINE} Jurnal sastra digital dan arsip tulisan personal.`;
@@ -1002,7 +1311,7 @@
       document.title = finalTitle;
 
       const setMeta = (selector, attr, val) => {
-        let el = document.querySelector(selector);
+        const el = document.querySelector(selector);
         if (!el) return;
         el.setAttribute(attr, val);
       };
@@ -1016,8 +1325,112 @@
     }
 
     /* =====================================================================
-     * 4. UI FEEDBACK: TOAST, MODAL KONFIRMASI, MODAL LINK
+     * 4. UI FEEDBACK: OVERLAY, SCROLL REVEAL, TOAST, MODAL
      * ===================================================================== */
+
+    /** Transisi buka/tutup overlay halus berbasis CSS tanpa konflik klik cepat. */
+    function showOverlay(el) {
+      if (!el) return;
+      const pending = overlayTimers.get(el);
+      if (pending) {
+        clearTimeout(pending);
+        overlayTimers.delete(el);
+      }
+      el.classList.remove('hidden');
+      void el.offsetWidth;
+      el.classList.add('is-open');
+      document.body.classList.add('overlay-scroll-lock');
+    }
+
+    function hideOverlay(el, immediate = false) {
+      if (!el) return;
+      el.classList.remove('is-open');
+      const prev = overlayTimers.get(el);
+      if (prev) {
+        clearTimeout(prev);
+        overlayTimers.delete(el);
+      }
+      if (immediate) {
+        el.classList.add('hidden');
+        if (!document.querySelector('.overlay-modal.is-open')) {
+          document.body.classList.remove('overlay-scroll-lock');
+        }
+        return;
+      }
+      const timer = setTimeout(() => {
+        el.classList.add('hidden');
+        overlayTimers.delete(el);
+        if (!document.querySelector('.overlay-modal.is-open')) {
+          document.body.classList.remove('overlay-scroll-lock');
+        }
+      }, 240);
+      overlayTimers.set(el, timer);
+    }
+
+    /** Hentikan dan inisialisasi IntersectionObserver untuk animasi scroll ringan. */
+    function disconnectScrollReveals() {
+      if (revealObserver) {
+        revealObserver.disconnect();
+        revealObserver = null;
+      }
+      if (revealSafetyTimer) {
+        clearTimeout(revealSafetyTimer);
+        revealSafetyTimer = null;
+      }
+    }
+
+    function initScrollReveals() {
+      disconnectScrollReveals();
+      const targets = document.querySelectorAll('.reveal-on-scroll:not(.is-visible)');
+      if (!targets.length) return;
+
+      const reduceMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '60px 0px 60px 0px',
+          threshold: 0.01,
+        }
+      );
+
+      targets.forEach((el) => revealObserver.observe(el));
+
+      // Pastikan elemen yang sudah terlihat di viewport langsung muncul mulus
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh + 60 && rect.bottom > -60) {
+            el.classList.add('is-visible');
+            revealObserver?.unobserve(el);
+          }
+        });
+      });
+
+      // Fallback keamanan agar tidak ada elemen yang terjebak transparan di browser mobile lama
+      revealSafetyTimer = setTimeout(() => {
+        document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < (window.innerHeight || 900) + 120) {
+            el.classList.add('is-visible');
+          }
+        });
+      }, 900);
+    }
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -1064,10 +1477,10 @@
           ? 'px-5 py-2.5 rounded-full bg-crimson text-ivory text-sm font-medium hover:opacity-90 transition-opacity'
           : 'px-5 py-2.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-charcoal transition-colors';
 
-        modal.classList.remove('hidden');
+        showOverlay(modal);
 
         const cleanup = (result) => {
-          modal.classList.add('hidden');
+          hideOverlay(modal);
           okBtn.removeEventListener('click', onOk);
           cancelBtn.removeEventListener('click', onCancel);
           modal.removeEventListener('click', onBackdrop);
@@ -1087,7 +1500,9 @@
         cancelBtn.addEventListener('click', onCancel);
         modal.addEventListener('click', onBackdrop);
         document.addEventListener('keydown', onEsc);
-        okBtn.focus();
+        setTimeout(() => {
+          if (modal.classList.contains('is-open')) okBtn.focus();
+        }, 60);
       });
     }
 
@@ -1101,14 +1516,16 @@
 
         input.value = 'https://';
         errorEl.classList.add('hidden');
-        modal.classList.remove('hidden');
+        showOverlay(modal);
         setTimeout(() => {
-          input.focus();
-          input.select();
-        }, 30);
+          if (modal.classList.contains('is-open')) {
+            input.focus();
+            input.select();
+          }
+        }, 70);
 
         const cleanup = (val) => {
-          modal.classList.add('hidden');
+          hideOverlay(modal);
           form.removeEventListener('submit', onSubmit);
           cancelBtn.removeEventListener('click', onCancel);
           modal.removeEventListener('click', onBackdrop);
@@ -1233,7 +1650,11 @@
             state.adminLoaded = false;
           }
 
-          if (state.currentRoute.name === 'admin' || state.currentRoute.name === 'reader') {
+          if (
+            state.currentRoute.name === 'admin' ||
+            state.currentRoute.name === 'reader' ||
+            state.currentRoute.name === 'about'
+          ) {
             renderCurrentRoute({ preserveScroll: true });
           }
         });
@@ -1245,7 +1666,7 @@
       updateConnectionFooterLabel();
     }
 
-    /** Ambil seluruh tulisan berstatus published. Diurutkan di memori agar tanpa composite index. */
+    /** Ambil seluruh tulisan berstatus published. Diurutkan di memori tanpa composite index. */
     async function fetchPublishedWritings(force = false) {
       if (!state.firebaseConfigured || !db) {
         state.publishedWritings = [];
@@ -1317,7 +1738,6 @@
         const snap = await getDoc(ref);
         state.authorProfile = snap.exists() ? snap.data() : null;
       } catch {
-        // Jika koleksi settings belum diberi izin rules, biarkan kosong dengan tenang
         state.authorProfile = null;
       } finally {
         state.profileLoaded = true;
@@ -1451,15 +1871,16 @@
       `;
     }
 
-    function renderWritingCard(writing) {
+    function renderWritingCard(writing, index = 0) {
       const safeCover = sanitizeUrl(writing.coverImage, false);
       const dateStr = formatDateId(writing.publishedAt || writing.createdAt);
       const excerpt = getExcerpt(writing, 145);
       const readingTime = writing.readingTime || computeReadingTime(writing.content);
+      const delayMs = (index % 3) * 70;
 
       return `
-        <article class="group flex flex-col">
-          <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="block flex-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-umber rounded-xl">
+        <article class="group flex flex-col reveal-on-scroll" style="--reveal-delay: ${delayMs}ms;">
+          <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="tap-press block flex-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-umber rounded-xl">
             ${
               safeCover
                 ? `
@@ -1521,7 +1942,7 @@
       const readingTime = writing.readingTime || computeReadingTime(writing.content);
 
       return `
-        <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="group block rounded-2xl bg-surface border border-hairline overflow-hidden transition-shadow duration-500 hover:shadow-[0_18px_45px_-28px_rgba(28,27,25,0.22)]">
+        <a href="#/tulisan/${encodeURIComponent(writing.slug)}" class="reveal-on-scroll tap-press group block rounded-2xl bg-surface border border-hairline overflow-hidden transition-shadow duration-500 hover:shadow-[0_18px_45px_-28px_rgba(28,27,25,0.22)]">
           <div class="grid grid-cols-1 ${safeCover ? 'lg:grid-cols-12' : ''} items-stretch">
             ${
               safeCover
@@ -1613,7 +2034,7 @@
           const [primaryFeatured, ...otherFeatured] = featured;
           featuredSectionHtml = `
             <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
-              <div class="flex items-end justify-between border-b border-hairline pb-4 mb-10">
+              <div class="reveal-on-scroll flex items-end justify-between border-b border-hairline pb-4 mb-10">
                 <div>
                   <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Kurasi Redaksi</p>
                   <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Pilihan Editor</h2>
@@ -1637,7 +2058,7 @@
         } else if (!state.writingsLoading && !state.writingsError && writings.length === 0) {
           featuredSectionHtml = `
             <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-8">
-              <div class="flex items-end justify-between border-b border-hairline pb-4 mb-8">
+              <div class="reveal-on-scroll flex items-end justify-between border-b border-hairline pb-4 mb-8">
                 <div>
                   <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Kurasi Redaksi</p>
                   <h2 class="font-display text-3xl text-ink font-normal">Pilihan Editor</h2>
@@ -1651,21 +2072,21 @@
         container.innerHTML = `
           <div class="view-enter">
             <!-- Hero Section -->
-            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">
+            <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">
               <div class="max-w-3xl">
-                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-umber mb-7">
+                <p class="hero-seq-1 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-umber mb-6 sm:mb-7">
                   Jurnal Sastra Digital &amp; Arsip Pribadi
                 </p>
-                <h1 class="font-display text-[2.65rem] sm:text-[4rem] lg:text-[4.65rem] leading-[1.08] font-normal text-ink tracking-[-0.015em]">
+                <h1 class="hero-seq-2 font-display text-[2.55rem] sm:text-[4rem] lg:text-[4.65rem] leading-[1.08] font-normal text-ink tracking-[-0.015em]">
                   Ada hal-hal yang hanya bisa disampaikan melalui kata.
                 </h1>
-                <p class="mt-8 font-serif text-lg sm:text-[1.32rem] leading-[1.78] text-muted max-w-2xl">
+                <p class="hero-seq-3 mt-7 sm:mt-8 font-serif text-lg sm:text-[1.32rem] leading-[1.78] text-muted max-w-2xl">
                   Aksara Jiwa adalah ruang tenang untuk menyimpan pemikiran, perasaan, dan pertanyaan-pertanyaan tentang kehidupan — tentang hal-hal yang tak selalu mampu diucapkan.
                 </p>
-                <div class="mt-11 flex flex-wrap items-center gap-4 sm:gap-6">
+                <div class="hero-seq-4 mt-10 sm:mt-11 flex flex-wrap items-center gap-4 sm:gap-6">
                   <a
                     href="#/arsip"
-                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-all duration-300 shadow-sm"
+                    class="tap-press inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-all duration-300 shadow-sm"
                   >
                     <span>Jelajahi Tulisan</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1675,18 +2096,18 @@
                   </a>
                   <a
                     href="#/tentang"
-                    class="inline-flex items-center py-3 px-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink border-b border-transparent hover:border-ink transition-all"
+                    class="tap-press inline-flex items-center py-3 px-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink border-b border-transparent hover:border-ink transition-all"
                   >
                     Tentang Jurnal Ini
                   </a>
                 </div>
               </div>
-              <div class="mt-20 sm:mt-24 h-px bg-hairline"></div>
+              <div class="hero-hairline mt-16 sm:mt-24 h-px bg-hairline"></div>
             </section>
 
             <!-- Tulisan Terbaru -->
             <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16 sm:pb-24">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4 mb-10">
+              <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4 mb-10">
                 <div>
                   <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Arsip Terkini</p>
                   <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Tulisan Terbaru</h2>
@@ -1703,16 +2124,17 @@
 
             <!-- Bagian Kategori -->
             <section class="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
-              <div class="border-b border-hairline pb-4 mb-10">
+              <div class="reveal-on-scroll border-b border-hairline pb-4 mb-10">
                 <p class="text-[11px] uppercase tracking-[0.16em] text-faint mb-1.5">Peta Rubrik</p>
                 <h2 class="font-display text-3xl sm:text-4xl text-ink font-normal">Telusuri Kategori</h2>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 ${CATEGORIES.map(
-                  (cat) => `
+                  (cat, idx) => `
                   <a
                     href="#/arsip?kategori=${encodeURIComponent(cat)}"
-                    class="group p-6 rounded-xl bg-surface/70 border border-hairline hover:border-beige hover:bg-surface transition-all duration-300 flex flex-col justify-between min-h-[138px]"
+                    style="--reveal-delay: ${Math.min((idx % 4) * 55, 165)}ms;"
+                    class="reveal-on-scroll tap-press group p-6 rounded-xl bg-surface/70 border border-hairline hover:border-beige hover:bg-surface transition-all duration-300 flex flex-col justify-between min-h-[132px] sm:min-h-[138px]"
                   >
                     <div class="flex items-start justify-between gap-2">
                       <h3 class="font-display text-2xl text-ink group-hover:text-umber transition-colors">${escapeHtml(cat)}</h3>
@@ -1724,7 +2146,8 @@
                 ).join('')}
                 <a
                   href="#/arsip"
-                  class="group p-6 rounded-xl bg-subtle/60 border border-dashed border-hairline hover:border-umber transition-all duration-300 flex flex-col justify-between min-h-[138px]"
+                  style="--reveal-delay: 165ms;"
+                  class="reveal-on-scroll tap-press group p-6 rounded-xl bg-subtle/60 border border-dashed border-hairline hover:border-umber transition-all duration-300 flex flex-col justify-between min-h-[132px] sm:min-h-[138px]"
                 >
                   <span class="font-display text-2xl text-ink group-hover:text-umber transition-colors">Semua Aksara</span>
                   <span class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.1em] text-umber mt-3">
@@ -1741,6 +2164,7 @@
         `;
 
         bindRetryActions();
+        initScrollReveals();
       };
 
       if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
@@ -1859,7 +2283,7 @@
               <button
                 type="button"
                 id="btn-load-more"
-                class="px-8 py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:border-ink hover:bg-subtle transition-all"
+                class="tap-press px-8 py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:border-ink hover:bg-subtle transition-all"
               >
                 Muat Lebih Banyak (${remaining} tersisa)
               </button>
@@ -1873,11 +2297,12 @@
           state.archive.visibleCount += ARCHIVE_PAGE_SIZE;
           paintListOnly();
         });
+        initScrollReveals();
       };
 
       container.innerHTML = `
         <div class="view-enter max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
-          <!-- Page Title -->
+          <!-- Judul Halaman -->
           <div class="max-w-2xl mb-12">
             <p class="text-[11px] uppercase tracking-[0.18em] text-umber mb-3">Indeks Karya</p>
             <h1 class="font-display text-4xl sm:text-6xl font-normal text-ink tracking-[-0.01em] mb-4">
@@ -1888,10 +2313,9 @@
             </p>
           </div>
 
-          <!-- Filter, Search & Sort Controls -->
+          <!-- Filter, Pencarian & Pengurutan -->
           <div class="space-y-5 border-t border-b border-hairline py-6 mb-12">
             <div class="flex flex-col md:flex-row md:items-center gap-4">
-              <!-- Search Input -->
               <div class="relative flex-1">
                 <svg class="w-4 h-4 text-faint absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -1906,7 +2330,6 @@
                 />
               </div>
 
-              <!-- Sort Select -->
               <div class="flex items-center justify-between md:justify-end gap-4">
                 <span id="archive-count-label" class="text-xs text-faint whitespace-nowrap"></span>
                 <label for="archive-sort-select" class="sr-only">Urutkan tulisan</label>
@@ -1920,8 +2343,8 @@
               </div>
             </div>
 
-            <!-- Category Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="archive-category-pills">
+            <!-- Deretan Pill Kategori Swipe Horizontal -->
+            <div class="no-scrollbar flex items-center gap-2 overflow-x-auto snap-x snap-proximity pb-1 -mx-1 px-1" id="archive-category-pills">
               ${['Semua', ...CATEGORIES]
                 .map((cat) => {
                   const active = state.archive.category === cat;
@@ -1929,7 +2352,7 @@
                     <button
                       type="button"
                       data-cat="${escapeHtml(cat)}"
-                      class="whitespace-nowrap px-4 py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
+                      class="snap-start tap-press whitespace-nowrap px-4 py-2.5 sm:py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
                         active
                           ? 'bg-ink text-ivory border-ink'
                           : 'bg-transparent text-muted border-hairline hover:border-beige hover:text-ink'
@@ -1943,12 +2366,10 @@
             </div>
           </div>
 
-          <!-- Archive Grid Slot -->
           <div id="archive-results-slot"></div>
         </div>
       `;
 
-      // Events
       const searchInput = document.getElementById('archive-search-input');
       const sortSelect = document.getElementById('archive-sort-select');
       const pillsWrap = document.getElementById('archive-category-pills');
@@ -1973,12 +2394,13 @@
         state.archive.visibleCount = ARCHIVE_PAGE_SIZE;
         pillsWrap.querySelectorAll('button[data-cat]').forEach((b) => {
           const isAct = b.getAttribute('data-cat') === selected;
-          b.className = `whitespace-nowrap px-4 py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
+          b.className = `snap-start tap-press whitespace-nowrap px-4 py-2.5 sm:py-2 rounded-full text-xs tracking-[0.06em] transition-all border ${
             isAct
               ? 'bg-ink text-ivory border-ink'
               : 'bg-transparent text-muted border-hairline hover:border-beige hover:text-ink'
           }`;
         });
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         paintListOnly();
       });
 
@@ -2001,10 +2423,12 @@
       if (!track || !bar) return;
 
       track.classList.add('active');
+      let ticking = false;
       const update = () => {
+        ticking = false;
         const articleEl = document.getElementById('reading-article-body');
         if (!articleEl) {
-          bar.style.width = '0%';
+          bar.style.transform = 'scaleX(0)';
           return;
         }
         const rect = articleEl.getBoundingClientRect();
@@ -2013,14 +2437,20 @@
         const viewportH = window.innerHeight;
         const end = articleTop + articleHeight - viewportH * 0.65;
         const denom = Math.max(1, end - Math.max(0, articleTop - 120));
-        const pct = Math.min(100, Math.max(0, ((window.scrollY - Math.max(0, articleTop - 120)) / denom) * 100));
-        bar.style.width = `${pct.toFixed(1)}%`;
+        const ratio = Math.min(1, Math.max(0, (window.scrollY - Math.max(0, articleTop - 120)) / denom));
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
       };
 
-      readingScrollHandler = update;
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update, { passive: true });
-      setTimeout(update, 60);
+      readingScrollHandler = onScroll;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      requestAnimationFrame(update);
     }
 
     function detachReadingProgress() {
@@ -2032,7 +2462,7 @@
         readingScrollHandler = null;
       }
       if (track) track.classList.remove('active');
-      if (bar) bar.style.width = '0%';
+      if (bar) bar.style.transform = 'scaleX(0)';
     }
 
     async function renderReader(slug) {
@@ -2093,7 +2523,12 @@
       const safeContent = sanitizeHtml(writing.content);
       const dateStr = formatDateId(writing.publishedAt || writing.createdAt);
       const readingTime = writing.readingTime || computeReadingTime(writing.content);
-      const canonicalUrl = `${window.location.origin}${window.location.pathname}#/tulisan/${encodeURIComponent(writing.slug)}`;
+      const baseHref = window.location.href.split('#')[0];
+      const canonicalUrl = `${baseHref}#/tulisan/${encodeURIComponent(writing.slug)}`;
+      const authorName =
+        state.authorProfile?.name && state.authorProfile.name.trim()
+          ? state.authorProfile.name.trim()
+          : AUTHOR_NAME;
 
       updateMetaTags({
         title: writing.title,
@@ -2102,7 +2537,6 @@
         url: canonicalUrl,
       });
 
-      // Tulisan terkait (prioritas kategori yang sama, kecuali tulisan ini sendiri)
       const sameCategory = state.publishedWritings.filter(
         (w) => w.id !== writing.id && w.category === writing.category
       );
@@ -2128,11 +2562,11 @@
               : ''
           }
 
-          <!-- Reading Top Bar -->
+          <!-- Bilah Atas Membaca -->
           <div class="max-w-[740px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 flex items-center justify-between gap-4">
             <a
               href="#/arsip"
-              class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-1"
+              class="tap-press inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-1"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5"></path>
@@ -2144,7 +2578,7 @@
             <button
               type="button"
               id="btn-share-top"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-surface text-xs tracking-[0.06em] text-muted hover:text-ink hover:border-beige transition-colors"
+              class="tap-press inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline bg-surface text-xs tracking-[0.06em] text-muted hover:text-ink hover:border-beige transition-colors"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="18" cy="5" r="3"></circle>
@@ -2157,7 +2591,7 @@
             </button>
           </div>
 
-          <!-- Editorial Article Header -->
+          <!-- Header Tulisan -->
           <header class="max-w-[740px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 text-center">
             <a
               href="#/arsip?kategori=${encodeURIComponent(writing.category || 'Catatan')}"
@@ -2174,6 +2608,8 @@
                 : ''
             }
             <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-faint tracking-wide pt-2">
+              <span>${escapeHtml(authorName)}</span>
+              <span aria-hidden="true">·</span>
               <span>${escapeHtml(dateStr)}</span>
               <span aria-hidden="true">·</span>
               <span>${readingTime} menit membaca</span>
@@ -2205,13 +2641,13 @@
               : `<div class="max-w-[120px] h-px bg-beige mx-auto my-10"></div>`
           }
 
-          <!-- Reading Body -->
+          <!-- Isi Tulisan -->
           <div id="reading-article-body" class="max-w-[68ch] mx-auto px-5 sm:px-8 pb-16 prose-editorial">
             ${safeContent || '<p class="italic text-faint">Belum ada isi tulisan.</p>'}
           </div>
 
-          <!-- Ornamental End & Share Actions -->
-          <div class="max-w-[68ch] mx-auto px-5 sm:px-8 pb-16">
+          <!-- Penutup & Aksi Bagikan -->
+          <div class="reveal-on-scroll max-w-[68ch] mx-auto px-5 sm:px-8 pb-16">
             <div class="text-center text-faint tracking-[0.5em] text-sm py-6" aria-hidden="true">· · ·</div>
             <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="text-xs uppercase tracking-[0.12em] text-faint">
@@ -2221,7 +2657,7 @@
                 <button
                   type="button"
                   id="btn-copy-link"
-                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                  class="tap-press px-4 py-2.5 sm:py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
                 >
                   Salin Tautan
                 </button>
@@ -2229,7 +2665,7 @@
                   href="https://wa.me/?text=${encodeURIComponent(`${shareText}\n${canonicalUrl}`)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                  class="tap-press px-4 py-2.5 sm:py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
                 >
                   WhatsApp
                 </a>
@@ -2237,7 +2673,7 @@
                   href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonicalUrl)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
+                  class="tap-press px-4 py-2.5 sm:py-2 rounded-full border border-hairline bg-surface text-xs text-ink hover:bg-subtle transition-colors"
                 >
                   X / Twitter
                 </a>
@@ -2286,13 +2722,14 @@
             await navigator.share({ title: writing.title, text: shareText, url: canonicalUrl });
             return;
           } catch {
-            // Pengguna membatalkan atau iframe menolak — lanjut ke salin tautan
+            // Pengguna membatalkan atau browser/iframe menolak — fallback ke salin tautan
           }
         }
         handleCopy();
       });
 
       attachReadingProgress();
+      initScrollReveals();
     }
 
     /* =====================================================================
@@ -2311,33 +2748,36 @@
       }
 
       const profile = state.authorProfile;
-      const hasProfileContent = profile && (profile.name?.trim() || profile.bio?.trim());
+      const authorName =
+        profile?.name && profile.name.trim() ? profile.name.trim() : AUTHOR_NAME;
+      const hasBioDetails = Boolean(
+        profile && (profile.role?.trim() || profile.bio?.trim() || profile.note?.trim())
+      );
 
       container.innerHTML = `
-        <div class="view-enter max-w-[820px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
-          <!-- Intro Label -->
-          <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-5">Tentang Jurnal</p>
-          <h1 class="font-display text-4xl sm:text-6xl leading-[1.1] font-normal text-ink mb-10">
+        <div class="view-enter max-w-[820px] mx-auto px-5 sm:px-8 py-14 sm:py-24">
+          <p class="hero-seq-1 text-[11px] uppercase tracking-[0.2em] text-umber mb-5">Tentang Jurnal</p>
+          <h1 class="hero-seq-2 font-display text-4xl sm:text-6xl leading-[1.1] font-normal text-ink mb-10">
             AKSARA JIWA
           </h1>
 
-          <!-- Required Narrative -->
-          <div class="prose-editorial max-w-[64ch] space-y-6 border-t border-b border-hairline py-10">
-            <p class="text-[1.25rem] sm:text-[1.42rem] leading-[1.85] text-ink">
+          <!-- Narasi Utama -->
+          <div class="hero-seq-3 prose-editorial max-w-[64ch] space-y-6 border-t border-b border-hairline py-10">
+            <p class="text-[1.2rem] sm:text-[1.42rem] leading-[1.85] text-ink">
               Aksara Jiwa adalah ruang kecil untuk menyimpan hal-hal yang sering kali terlalu rumit untuk dijelaskan, tetapi terlalu berarti untuk dilupakan. Di sini, kata-kata menjadi cara untuk memahami kehidupan, manusia, waktu, kehilangan, harapan, dan segala hal yang tumbuh di antaranya.
             </p>
           </div>
 
           <!-- Tagline Callout -->
-          <div class="py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-hairline">
+          <div class="reveal-on-scroll py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-hairline">
             <span class="text-xs uppercase tracking-[0.16em] text-faint">Prinsip Ruang</span>
             <p class="font-serif italic text-xl text-charcoal sm:text-right">
               “Tentang hal-hal yang tak selalu mampu diucapkan.”
             </p>
           </div>
 
-          <!-- Author Profile Section (Strictly Empty Until User Fills It In) -->
-          <section class="py-14 border-b border-hairline">
+          <!-- Profil Penulis -->
+          <section class="reveal-on-scroll py-14 border-b border-hairline">
             <div class="flex items-center justify-between gap-4 mb-6">
               <p class="text-[11px] uppercase tracking-[0.18em] text-faint">Profil Penulis</p>
               ${
@@ -2347,10 +2787,10 @@
               }
             </div>
             ${
-              hasProfileContent
+              hasBioDetails
                 ? `
               <div class="bg-surface border border-hairline rounded-2xl p-7 sm:p-10 space-y-4">
-                ${profile.name ? `<h2 class="font-display text-3xl text-ink">${escapeHtml(profile.name)}</h2>` : ''}
+                <h2 class="font-display text-3xl text-ink">${escapeHtml(authorName)}</h2>
                 ${profile.role ? `<p class="text-xs uppercase tracking-[0.14em] text-umber">${escapeHtml(profile.role)}</p>` : ''}
                 ${
                   profile.bio
@@ -2368,8 +2808,8 @@
               </div>
             `
                 : `
-              <div class="rounded-2xl border border-dashed border-hairline bg-surface/50 p-8 sm:p-10 space-y-3">
-                <p class="font-display text-2xl text-ink/85">Ruang biografi penulis</p>
+              <div class="rounded-2xl border border-dashed border-hairline bg-surface/50 p-7 sm:p-10 space-y-3">
+                <h2 class="font-display text-3xl text-ink">${escapeHtml(authorName)}</h2>
                 <p class="font-serif italic text-muted leading-relaxed max-w-xl">
                   Bagian ini sengaja dibiarkan kosong agar dapat Anda isi sendiri sesuai identitas yang ingin diperkenalkan.
                 </p>
@@ -2381,34 +2821,34 @@
             }
           </section>
 
-          <!-- Navigation CTA -->
-          <div class="pt-14 flex flex-wrap items-center gap-5">
+          <div class="reveal-on-scroll pt-14 flex flex-wrap items-center gap-5">
             <a
               href="#/arsip"
-              class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
+              class="tap-press inline-flex items-center gap-2 px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
             >
               Jelajahi Arsip Tulisan
             </a>
             <a
               href="#/"
-              class="text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors"
+              class="tap-press text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors"
             >
               Kembali ke Beranda
             </a>
           </div>
         </div>
       `;
+
+      initScrollReveals();
     }
 
     /* =====================================================================
-     * 11. HALAMAN 5: ADMIN / RUANG REDAKSI (Protected by Firebase Auth + UID)
+     * 11. HALAMAN 5: ADMIN / RUANG REDAKSI (Dilindungi Firebase Auth + UID)
      * ===================================================================== */
 
     async function renderAdmin(subView = 'list', editId = null) {
       updateMetaTags({ title: 'Ruang Redaksi' });
       const container = document.getElementById('main-content');
 
-      // 1. Jika firebaseConfig belum diisi
       if (!state.firebaseConfigured) {
         container.innerHTML = `
           <div class="view-enter max-w-2xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
@@ -2420,15 +2860,6 @@
               <p class="text-sm text-muted leading-relaxed">
                 Untuk menjaga keamanan dan penyimpanan permanen, halaman admin memerlukan konfigurasi Firebase milik Anda sendiri. Buka file <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">index.html</code> dan isi objek <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">firebaseConfig</code> serta konstanta <code class="px-1.5 py-0.5 rounded bg-subtle text-ink text-xs">ADMIN_UID</code> di bagian atas script.
               </p>
-              <div class="p-5 rounded-xl bg-ivory border border-hairline text-xs text-muted space-y-2 leading-relaxed">
-                <p class="font-medium text-ink uppercase tracking-[0.08em]">Checklist Aktivasi:</p>
-                <ol class="list-decimal pl-5 space-y-1">
-                  <li>Buat project baru di Firebase Console.</li>
-                  <li>Aktifkan Authentication (metode Email/Password) &amp; buat akun admin.</li>
-                  <li>Aktifkan Cloud Firestore &amp; pasang file <code class="text-ink">firestore.rules</code>.</li>
-                  <li>Salin <code class="text-ink">firebaseConfig</code> dan <code class="text-ink">ADMIN_UID</code> ke dalam <code class="text-ink">index.html</code>.</li>
-                </ol>
-              </div>
               <a href="#/" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-ink border-b border-ink pb-1 hover:text-umber hover:border-umber transition-colors">
                 &larr; Kembali ke Beranda
               </a>
@@ -2444,7 +2875,6 @@
         return;
       }
 
-      // 2. Menunggu status auth awal selesai
       if (!state.authResolved) {
         container.innerHTML = `
           <div class="max-w-md mx-auto px-5 py-28 text-center">
@@ -2455,7 +2885,6 @@
         return;
       }
 
-      // 3. Jika belum login -> Form Login Firebase Auth
       if (!state.user) {
         container.innerHTML = `
           <div class="view-enter max-w-md mx-auto px-5 sm:px-6 py-16 sm:py-24">
@@ -2508,7 +2937,7 @@
                 <button
                   type="submit"
                   id="btn-login-submit"
-                  class="w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+                  class="tap-press w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
                 >
                   Masuk ke Ruang Redaksi
                 </button>
@@ -2556,7 +2985,6 @@
         return;
       }
 
-      // 4. Sudah login tetapi UID tidak cocok / ADMIN_UID belum diisi
       if (!state.isAdmin) {
         const uidNotSet = !isAdminUidConfigured();
         container.innerHTML = `
@@ -2569,7 +2997,7 @@
               <p class="text-sm text-muted leading-relaxed">
                 ${
                   uidNotSet
-                    ? 'Anda berhasil masuk ke Firebase Auth, namun konstanta <code>ADMIN_UID</code> di dalam <code>index.html</code> masih kosong. Salin UID di bawah ini lalu tempelkan pada <code>ADMIN_UID</code> dan <code>firestore.rules</code>.'
+                    ? 'Anda berhasil masuk ke Firebase Auth, namun konstanta <code>ADMIN_UID</code> di dalam <code>index.html</code> masih kosong.'
                     : 'Akun ini tidak terdaftar sebagai admin resmi Aksara Jiwa. Pastikan UID Anda sesuai dengan konfigurasi <code>ADMIN_UID</code> dan Security Rules.'
                 }
               </p>
@@ -2612,7 +3040,6 @@
         return;
       }
 
-      // 5. Terautentikasi & Verified Admin -> Studio Dashboard
       state.admin.view = subView || 'list';
       if (state.admin.view === 'editor' && editId) {
         state.admin.editingId = editId;
@@ -2641,7 +3068,6 @@
 
       container.innerHTML = `
         <div class="view-enter max-w-[1200px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
-          <!-- Studio Top Bar -->
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-7 border-b border-hairline mb-8">
             <div>
               <p class="text-[11px] uppercase tracking-[0.2em] text-umber mb-1">Ruang Redaksi</p>
@@ -2651,7 +3077,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
               <a
                 href="#/admin"
-                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                class="tap-press px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
                   state.admin.view === 'list' ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
                 }"
               >
@@ -2659,7 +3085,7 @@
               </a>
               <a
                 href="#/admin/tulis"
-                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                class="tap-press px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
                   state.admin.view === 'editor' && !state.admin.editingId ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
                 }"
               >
@@ -2667,7 +3093,7 @@
               </a>
               <a
                 href="#/admin/profil"
-                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
+                class="tap-press px-4 py-2 rounded-full text-xs tracking-[0.06em] border transition-colors ${
                   state.admin.view === 'profile' ? 'bg-ink text-ivory border-ink' : 'border-hairline text-muted hover:text-ink hover:bg-subtle'
                 }"
               >
@@ -2676,14 +3102,13 @@
               <button
                 type="button"
                 id="btn-admin-logout"
-                class="px-4 py-2 rounded-full text-xs tracking-[0.06em] border border-hairline text-crimson hover:bg-crimson/5 transition-colors ml-auto sm:ml-2"
+                class="tap-press px-4 py-2 rounded-full text-xs tracking-[0.06em] border border-hairline text-crimson hover:bg-crimson/5 transition-colors ml-auto sm:ml-2"
               >
                 Keluar
               </button>
             </div>
           </div>
 
-          <!-- Active Studio Content -->
           <div id="admin-studio-body">${studioBodyHtml}</div>
         </div>
       `;
@@ -2719,7 +3144,6 @@
 
       return `
         ${errorBanner}
-        <!-- Dashboard Stats -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           <div class="p-5 sm:p-6 rounded-2xl bg-surface border border-hairline">
             <p class="text-[11px] uppercase tracking-[0.14em] text-faint mb-2">Total Tulisan</p>
@@ -2739,9 +3163,8 @@
           </div>
         </div>
 
-        <!-- Admin Filters -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div class="flex items-center gap-2 overflow-x-auto pb-1" id="admin-filter-tabs">
+          <div class="no-scrollbar flex items-center gap-2 overflow-x-auto snap-x snap-proximity pb-1" id="admin-filter-tabs">
             ${[
               { key: 'all', label: 'Semua' },
               { key: 'published', label: 'Published' },
@@ -2753,7 +3176,7 @@
               <button
                 type="button"
                 data-filter="${t.key}"
-                class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
+                class="snap-start tap-press whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
                   state.admin.filter === t.key
                     ? 'bg-linen text-ink border-beige font-medium'
                     : 'bg-transparent text-muted border-hairline hover:text-ink'
@@ -2777,7 +3200,6 @@
           </div>
         </div>
 
-        <!-- Writings Table / Cards -->
         <div id="admin-writings-table-slot"></div>
       `;
     }
@@ -2809,7 +3231,7 @@
             </div>
             <a
               href="#/admin/tulis"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
+              class="tap-press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors"
             >
               + Tulis Aksara Pertama
             </a>
@@ -2855,13 +3277,12 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline/70">
-                    <!-- Toggle Unggulan -->
                     <button
                       type="button"
                       data-admin-action="featured"
                       data-id="${escapeHtml(w.id)}"
                       title="${w.featured ? 'Hapus dari Pilihan Editor' : 'Tandai sebagai Unggulan'}"
-                      class="px-3 py-2 rounded-full border text-xs transition-colors inline-flex items-center gap-1.5 ${
+                      class="tap-press px-3 py-2 rounded-full border text-xs transition-colors inline-flex items-center gap-1.5 ${
                         w.featured
                           ? 'border-umber bg-linen text-ink font-medium'
                           : 'border-hairline text-faint hover:text-ink hover:bg-subtle'
@@ -2873,28 +3294,25 @@
                       <span>${w.featured ? 'Unggulan' : 'Tandai'}</span>
                     </button>
 
-                    <!-- Baca / Pratinjau -->
                     <a
                       href="#/tulisan/${encodeURIComponent(w.slug)}"
-                      class="px-3 py-2 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
+                      class="tap-press px-3 py-2 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
                     >
                       ${isPub ? 'Baca' : 'Pratinjau'}
                     </a>
 
-                    <!-- Edit -->
                     <a
                       href="#/admin/edit/${encodeURIComponent(w.id)}"
-                      class="px-3.5 py-2 rounded-full border border-hairline text-xs text-ink hover:bg-subtle transition-colors"
+                      class="tap-press px-3.5 py-2 rounded-full border border-hairline text-xs text-ink hover:bg-subtle transition-colors"
                     >
                       Edit
                     </a>
 
-                    <!-- Toggle Publish / Draft -->
                     <button
                       type="button"
                       data-admin-action="toggle-status"
                       data-id="${escapeHtml(w.id)}"
-                      class="px-3.5 py-2 rounded-full border text-xs transition-colors ${
+                      class="tap-press px-3.5 py-2 rounded-full border text-xs transition-colors ${
                         isPub
                           ? 'border-hairline text-umber hover:bg-linen'
                           : 'border-ink bg-ink text-ivory hover:bg-charcoal'
@@ -2903,12 +3321,11 @@
                       ${isPub ? 'Jadikan Draft' : 'Publikasikan'}
                     </button>
 
-                    <!-- Delete -->
                     <button
                       type="button"
                       data-admin-action="delete"
                       data-id="${escapeHtml(w.id)}"
-                      class="px-3 py-2 rounded-full border border-hairline text-xs text-crimson hover:bg-crimson/5 hover:border-crimson/35 transition-colors"
+                      class="tap-press px-3 py-2 rounded-full border border-hairline text-xs text-crimson hover:bg-crimson/5 hover:border-crimson/35 transition-colors"
                     >
                       Hapus
                     </button>
@@ -2931,7 +3348,7 @@
         state.admin.filter = btn.getAttribute('data-filter');
         document.querySelectorAll('#admin-filter-tabs button[data-filter]').forEach((b) => {
           const active = b.getAttribute('data-filter') === state.admin.filter;
-          b.className = `whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
+          b.className = `snap-start tap-press whitespace-nowrap px-4 py-1.5 rounded-full text-xs border transition-colors ${
             active
               ? 'bg-linen text-ink border-beige font-medium'
               : 'bg-transparent text-muted border-hairline hover:text-ink'
@@ -3046,7 +3463,6 @@
 
       return `
         <form id="writing-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" novalidate>
-          <!-- Primary Writing Column -->
           <div class="lg:col-span-8 space-y-6">
             <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-9 space-y-5 shadow-[0_12px_32px_-24px_rgba(28,27,25,0.12)]">
               <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4">
@@ -3057,14 +3473,13 @@
                   <button
                     type="button"
                     id="btn-editor-preview-toggle"
-                    class="px-3.5 py-1.5 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
+                    class="tap-press px-3.5 py-1.5 rounded-full border border-hairline text-xs text-muted hover:text-ink hover:bg-subtle transition-colors"
                   >
                     Pratinjau
                   </button>
                 </div>
               </div>
 
-              <!-- Editor Mode -->
               <div id="editor-write-pane" class="space-y-5">
                 <input
                   id="ed-title"
@@ -3084,7 +3499,6 @@
                   class="w-full font-serif italic text-lg text-muted placeholder:text-faint/80 bg-transparent focus:outline-none border-b border-hairline pb-4"
                 />
 
-                <!-- Formatting Toolbar -->
                 <div
                   id="rich-toolbar"
                   class="sticky top-16 sm:top-20 z-20 -mx-2 px-2 py-2 rounded-xl bg-ivory/95 backdrop-blur-sm border border-hairline flex flex-wrap items-center gap-1"
@@ -3128,7 +3542,6 @@
                   </button>
                 </div>
 
-                <!-- ContentEditable Prose Canvas -->
                 <div
                   id="rich-editor"
                   contenteditable="true"
@@ -3136,26 +3549,22 @@
                   class="prose-editorial pt-2 px-1"
                 >${sanitizeHtml(data.content)}</div>
 
-                <!-- Word & Reading Time Counter -->
                 <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs text-faint">
                   <span id="ed-word-count">0 kata</span>
                   <span id="ed-read-time">1 menit membaca</span>
                 </div>
               </div>
 
-              <!-- Live Preview Pane -->
               <div id="editor-preview-pane" class="hidden space-y-6 py-4"></div>
             </div>
           </div>
 
-          <!-- Metadata & Publishing Sidebar -->
           <aside class="lg:col-span-4 space-y-5">
             <div class="bg-surface border border-hairline rounded-2xl p-6 space-y-5">
               <h2 class="text-xs uppercase tracking-[0.14em] text-umber font-medium border-b border-hairline pb-3">
                 Pengaturan Tulisan
               </h2>
 
-              <!-- Category -->
               <div class="space-y-1.5">
                 <label for="ed-category" class="block text-xs uppercase tracking-[0.06em] text-muted">Kategori</label>
                 <select
@@ -3168,19 +3577,18 @@
                 </select>
               </div>
 
-              <!-- Slug -->
               <div class="space-y-1.5">
                 <label for="ed-slug" class="block text-xs uppercase tracking-[0.06em] text-muted">Slug URL</label>
                 <input
                   id="ed-slug"
                   type="text"
+                  maxlength="140"
                   value="${escapeHtml(data.slug)}"
                   placeholder="otomatis-dari-judul"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-xs text-ink placeholder:text-faint focus:outline-none focus:border-umber"
                 />
               </div>
 
-              <!-- Publish Date -->
               <div class="space-y-1.5">
                 <label for="ed-publish-date" class="block text-xs uppercase tracking-[0.06em] text-muted">Tanggal Publikasi</label>
                 <input
@@ -3191,7 +3599,6 @@
                 />
               </div>
 
-              <!-- Featured Toggle -->
               <div class="flex items-center justify-between gap-3 py-2 border-t border-b border-hairline/70">
                 <div>
                   <p class="text-sm text-ink">Tulisan Unggulan</p>
@@ -3208,7 +3615,6 @@
                 ></button>
               </div>
 
-              <!-- Status Indicator -->
               <div class="flex items-center justify-between text-xs">
                 <span class="text-muted">Status saat ini</span>
                 <span id="ed-status-badge" class="px-2.5 py-1 rounded-full font-medium ${
@@ -3218,12 +3624,12 @@
                 </span>
               </div>
 
-              <!-- Cover Image (Optional URL or Firebase Storage) -->
               <div class="space-y-2 pt-2 border-t border-hairline/70">
                 <label for="ed-cover" class="block text-xs uppercase tracking-[0.06em] text-muted">Gambar Sampul (Opsional)</label>
                 <input
                   id="ed-cover"
                   type="url"
+                  maxlength="1000"
                   value="${escapeHtml(data.coverImage)}"
                   placeholder="https://... (URL gambar)"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-xs text-ink placeholder:text-faint focus:outline-none focus:border-umber"
@@ -3253,19 +3659,18 @@
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="space-y-2.5">
               <button
                 type="button"
                 id="btn-save-publish"
-                class="w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+                class="tap-press w-full py-3.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
               >
                 ${existing && existing.status === 'published' ? 'Simpan & Perbarui Publikasi' : 'Publikasikan'}
               </button>
               <button
                 type="button"
                 id="btn-save-draft"
-                class="w-full py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:bg-subtle transition-colors disabled:opacity-60"
+                class="tap-press w-full py-3 rounded-full border border-hairline bg-surface text-xs uppercase tracking-[0.12em] text-ink hover:bg-subtle transition-colors disabled:opacity-60"
               >
                 ${existing && existing.status === 'published' ? 'Ubah ke Draft & Simpan' : 'Simpan sebagai Draft'}
               </button>
@@ -3308,18 +3713,17 @@
       try {
         document.execCommand('defaultParagraphSeparator', false, 'p');
       } catch {
-        // Browser fallback aman
+        // Fallback aman browser lama
       }
 
       const updateCounters = () => {
         const words = countWords(editorEl.innerHTML);
-        const mins = Math.max(1, Math.ceil(words / 200));
+        const mins = Math.max(1, Math.trunc(Math.ceil(words / 200)));
         if (wordCountEl) wordCountEl.textContent = `${words} kata`;
         if (readTimeEl) readTimeEl.textContent = `${mins} menit membaca`;
       };
       updateCounters();
 
-      // Auto-sync slug dari judul jika belum diedit manual
       titleInput?.addEventListener('input', () => {
         if (!state.admin.slugManuallyEdited && slugInput) {
           slugInput.value = slugify(titleInput.value);
@@ -3336,14 +3740,12 @@
         }
       });
 
-      // Toggle featured
       featuredToggle?.addEventListener('click', () => {
         const next = featuredToggle.getAttribute('data-checked') !== 'true';
         featuredToggle.setAttribute('data-checked', String(next));
         featuredToggle.setAttribute('aria-checked', String(next));
       });
 
-      // Cover image URL preview
       const refreshCoverPreview = () => {
         const url = sanitizeUrl(coverInput.value, false);
         if (url) {
@@ -3362,7 +3764,6 @@
         refreshCoverPreview();
       });
 
-      // Optional Firebase Storage upload
       coverFileInput?.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -3383,7 +3784,6 @@
         }
       });
 
-      // Bersihkan paste agar tidak membawa styling asing atau XSS
       editorEl.addEventListener('paste', (e) => {
         e.preventDefault();
         const htmlData = e.clipboardData?.getData('text/html');
@@ -3403,7 +3803,6 @@
 
       editorEl.addEventListener('input', updateCounters);
 
-      // Update active state toolbar buttons
       const syncToolbarState = () => {
         if (!toolbar) return;
         const block = (document.queryCommandValue('formatBlock') || '').toUpperCase().replace(/[<>]/g, '');
@@ -3443,7 +3842,6 @@
         }
       };
 
-      // Cegah hilangnya seleksi saat tombol toolbar ditekan
       toolbar?.addEventListener('mousedown', (e) => {
         if (e.target.closest('button')) e.preventDefault();
       });
@@ -3489,7 +3887,6 @@
         syncToolbarState();
       });
 
-      // Live Preview Toggle
       previewBtn?.addEventListener('click', () => {
         state.admin.previewMode = !state.admin.previewMode;
         if (state.admin.previewMode) {
@@ -3515,7 +3912,6 @@
         }
       });
 
-      // Save handler (Draft or Published)
       const handleSave = async (targetStatus) => {
         if (state.admin.saving) return;
 
@@ -3532,8 +3928,17 @@
           titleInput.focus();
           return;
         }
+        if (sanitizedContent.length > 500000) {
+          showToast('Ukuran isi tulisan melebihi batas maksimal 500.000 karakter.', 'error');
+          return;
+        }
         if (coverRaw && !coverImage) {
           showToast('URL gambar sampul harus diawali https:// atau http://.', 'error');
+          coverInput.focus();
+          return;
+        }
+        if (coverImage.length > 1000) {
+          showToast('URL gambar sampul terlalu panjang (maksimal 1.000 karakter).', 'error');
           coverInput.focus();
           return;
         }
@@ -3611,7 +4016,7 @@
             <div class="space-y-1 border-b border-hairline pb-4">
               <h2 class="font-display text-3xl text-ink">Profil Penulis</h2>
               <p class="text-xs text-muted leading-relaxed">
-                Informasi ini bersifat opsional dan akan tampil pada halaman <strong>Tentang</strong>. Kosongkan jika Anda ingin membiarkan bagian profil tetap tenang tanpa biografi.
+                Informasi ini akan tampil pada halaman <strong>Tentang</strong>. Kosongkan rincian jika Anda ingin membiarkan bagian biografi tetap tenang.
               </p>
             </div>
 
@@ -3621,8 +4026,8 @@
                 id="prof-name"
                 type="text"
                 maxlength="120"
-                value="${escapeHtml(p.name || '')}"
-                placeholder="Isi nama Anda atau biarkan kosong"
+                value="${escapeHtml(p.name || AUTHOR_NAME)}"
+                placeholder="Isi nama Anda"
                 class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-ivory/60 text-sm text-ink placeholder:text-faint focus:outline-none focus:border-umber"
               />
             </div>
@@ -3666,7 +4071,7 @@
               <button
                 type="submit"
                 id="btn-save-profile"
-                class="px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
+                class="tap-press px-7 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.12em] font-medium hover:bg-charcoal transition-colors disabled:opacity-60"
               >
                 Simpan Profil
               </button>
@@ -3732,16 +4137,21 @@
     function openSearchOverlay() {
       const overlay = document.getElementById('search-overlay');
       const input = document.getElementById('global-search-input');
-      overlay.classList.remove('hidden');
+      showOverlay(overlay);
       if (!state.publishedLoaded && state.firebaseConfigured && !state.writingsLoading) {
         fetchPublishedWritings(true).then(() => renderSearchResults(input.value));
       }
       renderSearchResults(input.value);
-      setTimeout(() => input.focus(), 40);
+      setTimeout(() => {
+        if (overlay.classList.contains('is-open')) input.focus();
+      }, 80);
     }
 
-    function closeSearchOverlay() {
-      document.getElementById('search-overlay').classList.add('hidden');
+    function closeSearchOverlay(immediate = false) {
+      const overlay = document.getElementById('search-overlay');
+      if (overlay && (!overlay.classList.contains('hidden') || overlay.classList.contains('is-open'))) {
+        hideOverlay(overlay, immediate);
+      }
     }
 
     function renderSearchResults(queryText) {
@@ -3856,25 +4266,39 @@
 
     function closeMobileMenu() {
       const menu = document.getElementById('mobile-menu');
+      const backdrop = document.getElementById('mobile-menu-backdrop');
       const btn = document.getElementById('btn-mobile-menu');
-      const openIcon = document.getElementById('icon-menu-open');
-      const closeIcon = document.getElementById('icon-menu-close');
-      menu?.classList.add('hidden');
+      menu?.classList.remove('is-open');
+      menu?.setAttribute('aria-hidden', 'true');
+      backdrop?.classList.remove('is-open');
       btn?.setAttribute('aria-expanded', 'false');
-      openIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
+    }
+
+    function closeAllOverlaysOnRoute() {
+      ['search-overlay', 'confirm-modal', 'link-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && (!el.classList.contains('hidden') || el.classList.contains('is-open'))) {
+          hideOverlay(el, true);
+        }
+      });
+      document.body.classList.remove('overlay-scroll-lock');
     }
 
     function renderCurrentRoute(options = {}) {
       const route = parseHash();
       state.currentRoute = route;
+      disconnectScrollReveals();
       detachReadingProgress();
       closeMobileMenu();
-      closeSearchOverlay();
+      closeAllOverlaysOnRoute();
       updateActiveNav(route.name);
 
       if (!options.preserveScroll) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        try {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } catch {
+          window.scrollTo(0, 0);
+        }
       }
 
       if (route.name === 'home') {
@@ -3898,23 +4322,49 @@
       const yearEl = document.getElementById('footer-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Mobile drawer
       const mobileBtn = document.getElementById('btn-mobile-menu');
       const mobileMenu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('icon-menu-open');
-      const closeIcon = document.getElementById('icon-menu-close');
+      const mobileBackdrop = document.getElementById('mobile-menu-backdrop');
       mobileBtn?.addEventListener('click', () => {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden', isOpen);
-        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-        openIcon.classList.toggle('hidden', !isOpen);
-        closeIcon.classList.toggle('hidden', isOpen);
+        const isOpen = mobileMenu?.classList.contains('is-open');
+        if (isOpen) {
+          closeMobileMenu();
+        } else {
+          mobileMenu?.classList.add('is-open');
+          mobileMenu?.setAttribute('aria-hidden', 'false');
+          mobileBackdrop?.classList.add('is-open');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
       });
+      mobileBackdrop?.addEventListener('click', closeMobileMenu);
 
-      // Global Search triggers
+      const headerEl = document.getElementById('app-header');
+      const backToTopBtn = document.getElementById('btn-back-to-top');
+      let uiScrollTicking = false;
+      const syncScrollChrome = () => {
+        uiScrollTicking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        headerEl?.classList.toggle('is-scrolled', y > 12);
+        backToTopBtn?.classList.toggle('is-visible', y > 480);
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!uiScrollTicking) {
+            uiScrollTicking = true;
+            requestAnimationFrame(syncScrollChrome);
+          }
+        },
+        { passive: true }
+      );
+      backToTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      syncScrollChrome();
+
       document.getElementById('btn-open-search')?.addEventListener('click', openSearchOverlay);
       document.getElementById('btn-open-search-mobile')?.addEventListener('click', openSearchOverlay);
-      document.getElementById('btn-close-search')?.addEventListener('click', closeSearchOverlay);
+      document.getElementById('btn-close-search')?.addEventListener('click', () => closeSearchOverlay());
 
       const searchOverlay = document.getElementById('search-overlay');
       const globalSearchInput = document.getElementById('global-search-input');
@@ -3939,8 +4389,10 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !searchOverlay.classList.contains('hidden')) {
+        if (e.key === 'Escape' && searchOverlay?.classList.contains('is-open')) {
           closeSearchOverlay();
+        } else if (e.key === 'Escape' && mobileMenu?.classList.contains('is-open')) {
+          closeMobileMenu();
         }
       });
 
